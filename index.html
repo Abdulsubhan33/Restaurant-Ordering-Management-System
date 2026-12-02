@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Bite-Box Customer</title>
+</head>
+<body>
+    <headers>
+        <h1>Bite-Box</h1>
+        <a href="admin.html">Admin Login</a>
+        <button id="cart-btn">Cart(<span id="cart-count">0</span>)</button>
+    </headers>
+    <h2>Our Menu</h2>
+    <div id="menu-list">
+        <div>
+            <h3> <h3>Smoked Brisket Burger</h3>
+            <p>Rs 1150</p>
+            <button>Add to Cart</button>
+        </div>
+        <div>
+            <h3>Margherita Pizza</h3>
+            <p>Rs 1200</p>
+            <button>Add to Cart</button>
+        </div>
+        <div>
+            <h3>Mint Lemonade</h3>
+            <p>Rs 320</p>
+            <button>Add to Cart</button>
+        </div>
+    </div>
+    <div id="cart-modal" style="display: none;">
+        <h2>Your Order</h2>
+        <div id="cart-items"></div>
+        <hr>
+        <h3>Total: Rs <span id="cart-total">0</span></h3>
+        <input type="text" id="cust-name" placeholder="Your Name">
+        <input type="text" id="cust-table" placeholder="Table Number">
+        <div style="margin-top: 15px;">
+            <button id="place-order-btn">Place Order</button>
+            <button id="close-cart">Close</button>
+        </div>
+    </div>
+</body>
+</html>
