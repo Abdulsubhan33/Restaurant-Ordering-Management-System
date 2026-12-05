@@ -17,7 +17,16 @@ header h1{
     margin: 0;
 
 }
+header a {
+    text-decoration: none;
+    color: #007bff;
+    font-weight: 600;
+    font-size: 14px;
+    margin-left: auto;
+    margin-right: 20px;
+}
 button{
+    list-style: none;
     background-color: #007BFF;
     color: white;
     border: none;
@@ -65,9 +74,28 @@ button:hover{
     border: 1px solid #ccc;
     border-radius: 4px;
 }
+#cart-btn {
+    background-color: #1a1a1a;
+}
+#cart-btn:hover {
+    background-color: #333;
+}
+h2 {
+    font-size: 20px;
+    margin-bottom: 20px;
+    color: #1a1a1a;
+}
 #login-screen {
     text-align: center;
     margin-top: 100px;
+}
+#login-screen input {
+    width: 100%;
+    padding: 12px;
+    margin: 15px 0;
+    box-sizing: border-box;
+    border: 1px solid #ccc;
+    border-radius: 6px;
 }
 
 #dashboard {
@@ -93,4 +121,22 @@ button:hover{
 .admin-card h3 {
     margin-top: 0;
     font-size: 16px;
+    color: #1a1a1a;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 10px;
+}
+
+.admin-card p {
+    font-size: 14px;
+    margin: 5px 0;
+    color: #555;
+}
+
+.admin-card button {
+    margin-top: 15px;
+    width: 100%;
+    background-color: #10b981; /* Green for cooking actions */
+}
+.admin-card button:hover {
+    background-color: #059669;
 }
