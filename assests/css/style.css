@@ -135,7 +135,7 @@ h2 {
 .admin-card button {
     margin-top: 15px;
     width: 100%;
-    background-color: #10b981; /* Green for cooking actions */
+    background-color: #10b981; 
 }
 .admin-card button:hover {
     background-color: #059669;
