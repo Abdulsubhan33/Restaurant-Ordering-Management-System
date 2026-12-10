@@ -16,14 +16,18 @@ function  setupDatabase(){
 }
 function getMenu(){
     let menustring = localStorage.getItem("biteboxmenu");
-    let menuarray = JSON.parse(menustring);
-    return menuarray;
+    if (menustring == null){
+        return defaultMenu;
+    }
+    return JSON.parse(menustring);
 }
 function getOrders(){
     let orderstring = localStorage.getItem("bitebox_orders");
-    let orderarray = JSON.parse(orderstring);
-    return orderarray;
-}
+        if (orderstring == null){
+        return [];
+    }
+    return JSON.parse(orderstring);
+} 
 function saveOrders(ordersarray){
     let orderstring = JSON.stringify(ordersarray);
     localStorage.setItem("bitebox_orders", orderstring);
