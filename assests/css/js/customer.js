@@ -9,10 +9,14 @@ function displayMenu(){
         let item = menu[i];
         let card = document.createElement("div");
         card.innerHTML= `
-        <h3>${item.name}</h3>
-        <p>rs ${item.price}</p>
-        <button onclick="addToCart(${item.id})">Add to Cart</button>`;
-        menuDiv.appendChild(card);
+         <img src="${item.image}" alt="${item.name}">
+            <div class="card-content">
+                <h3>${item.name}</h3>
+                <p>Rs ${item.price}</p>
+                <button onclick="addToCart(${item.id})">Add to Cart</button>
+            </div>
+            `;
+            menuDiv.appendChild(card); 
     }
 }
 

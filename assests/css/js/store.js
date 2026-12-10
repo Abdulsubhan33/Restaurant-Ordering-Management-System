@@ -1,10 +1,10 @@
 let defaultMenu = [
-    {id : 1, name: "Smoked chicken Burger", price: 1200, category:"Burgers"},
-    {id : 2, name: "Chicken Fajita Pizza", price: 1000, category:"Pizza"},
-    {id : 3, name: "Pizza fries", price: 150, category:"Sides"},
-    {id : 4, name: "Crispy cheese chicken Burger", price: 1500, category:"Burgers"},
-    {id : 5, name: "Chicken Tikka Pizza", price: 900, category:"Pizza"},
-    {id : 6, name: "Blueberry Soda", price: 120, category:"Drinks"},
+    {id : 1, name: "Smoked chicken Burger", price: 1200,image: "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=500", category:"Burgers"},
+    {id : 2, name: "Chicken Fajita Pizza", price: 1000,image: "https://images.unsplash.com/photo-1513104890138-7c749659a591?w=500", category:"Pizza"},
+    {id : 3, name: "Pizza fries", price: 150, image:"https://images.unsplash.com/photo-1573080496219-bb080dd4f877?w=500", category:"Sides"},
+    {id : 4, name: "Crispy cheese chicken Burger", price: 1500,image: "https://images.unsplash.com/photo-1606755962773-d324e0a13086?w=500", category:"Burgers"},
+    {id : 5, name: "Chicken Tikka Pizza", price: 900,  image: "https://images.unsplash.com/photo-1513104890138-7c749659a591?w=500",category:"Pizza"},
+    {id : 6, name: "Blueberry Soda", price: 120, image: "https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?w=500",category:"Drinks"},
 ];
 function  setupDatabase(){
     if (localStorage.getItem("bitebox_menu")==null){
