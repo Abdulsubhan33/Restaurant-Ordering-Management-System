@@ -63,3 +63,13 @@ function loadOrders() {
         }
     }
 }
+function updateStatus(orderId, newStatus) {
+    let orders = getOrders();
+    for (let i = 0; i < orders.length; i++) {
+        if (orders[i].orderId === orderId) {
+            orders[i].status = newStatus;
+        }
+    }
+    saveOrders(orders);
+    loadOrders(); 
+}
