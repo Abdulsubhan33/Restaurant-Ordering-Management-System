@@ -32,7 +32,7 @@ function loadOrders() {
     activeDiv.innerHTML = "";
     historyDiv.innerHTML = "";
 
-    for (let i = 0; i <= orders.length; i++) {
+    for (let i = 0; i < orders.length; i++) {
         let order = orders[i];
         let orderHtml = `
             <div class="admin-card">
@@ -43,12 +43,12 @@ function loadOrders() {
         `;
 
         for (let j = 0; j < order.items.length; j++) {
-            orderHtml += `<p>- ${order.items[i].qty}x ${order.items[j].name}</p>`;
+            orderHtml += `<p>- ${order.items[j].qty}x ${order.items[j].name}</p>`;
         }
 
         if (order.status === "Pending") {
             orderHtml += `<button onclick="updateStatus('${order.orderId}', 'Cooking')">Start Cooking</button>`;
-        } else if (order.status === "cooking") {
+        } else if (order.status === "Cooking") {
             orderHtml += `<button onclick="updateStatus('${order.orderId}', 'Ready')">Mark Ready</button>`;
         } else if (order.status === "Ready") {
             orderHtml += `<button onclick="updateStatus('${order.orderId}', 'Completed')">Complete Order</button>`;
@@ -56,7 +56,7 @@ function loadOrders() {
 
         orderHtml += `</div>`;
 
-        if (order.status = "Completed") {
+        if (order.status === "Completed") {
             historyDiv.innerHTML += orderHtml;
         } else {
             activeDiv.innerHTML += orderHtml;
