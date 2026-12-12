@@ -237,3 +237,181 @@ h2{
 #login-screen a:hover {
     text-decoration: underline;
 }
+#dashboard{
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+#dashboard header{
+    border-radius: 10px;
+    margin-bottom: 30px;
+    padding: 15px 30px;
+}
+#logout-btn{
+    background-color: #e0e0e0;
+    color: #333;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+}
+#logout-btn:hover{
+    background-color: #ccc;
+}
+nav{
+    display: flex;
+    gap: 15px;
+    margin-bottom: 30px;
+}
+nav button{
+    background-color: #ffff;
+    color: #333;
+    border: 1px solid #ccc;
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+    font-size: 14px;
+}
+nav button:hover{
+    background-color: #f0f0f0;
+    border-color: #d97736;
+}
+#order-list, #history-list{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+.admin-card{
+    background-color: #ffff;
+    border-top: 5px solid #d97736;
+    padding: 20px;
+    border-radius: 8px;
+    width: 320px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+    border-left: 1px solid #e8e3d9;
+    border-right: 1px solid #e8e3d9;
+    border-bottom: 1px solid #e8e3d9;
+}
+.admin-card h3{
+    font-size: 16px;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 10px;
+    margin-bottom: 20px;
+    color: #1a3025;
+}
+.admin-card p{
+    font-size: 14px;
+    margin-bottom: 8px;
+    color: #666;
+}
+.admin-card button{
+    margin-top: 15px;
+    background-color: #1a3025;
+    color: white;
+    border: none;
+    padding: 10px;
+    width: 100%;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+}
+.admin-card button:hover{
+    background-color: #0f1c16;
+}
+.admin-form{
+    background: #fff;
+    padding: 30px;
+    border-radius: 10px;
+    max-width: 500px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0,0.5);
+    border-left: 3px solid #d97736;
+}
+.admin-form input{
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 15px;
+    border: 1px solid #ccc;
+    box-sizing: border-box;
+}
+.admin-form input:focus{
+    outline: none;
+    border-color: #d97736;
+}
+.admin-form button{
+    width: 100%;
+    background-color: #1a3025;
+    color: white;
+    padding: 12px;
+    border: none;
+    border-radius: 6px;
+    font-weight: bold;
+    cursor: pointer;
+}
+.admin-form button:hover{
+    background-color: #0f1c16;
+}
+#admin-menu-list{
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-top: 20px;
+    max-width: 800px;
+}
+.admin-menu-item{
+    display: flex;
+    align-items: center;
+    background: #ffff;
+    padding: 15px;
+    border-radius: 10px;
+     box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    border: 1px solid #e8e3d9;
+    gap: 20px;
+}
+.admin-menu-item img{
+    width: 80px;
+    height: 80px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+.admin-menu-info{
+    flex-grow: 1;
+}
+.admin-menu-info h4{
+    margin: 0 0 4px 0;
+    font-size: 15px;
+    color: #1a3025;
+}
+.admin-menu-info p {
+    margin: 0;
+    color: #666;
+    font-weight: bold;
+}
+.admin-menu-actions {
+    display: flex;
+    gap: 10px;
+}.btn-edit{
+    background-color: #2A85FF;
+    color: whitesmoke;
+    border: none;
+    padding: 8px 15px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+}
+.btn-delete {
+    background-color: #ef4444;
+    color: white;
+    border: none;
+    padding: 8px 15px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+}
+.btn-delete:hover{
+    background-color: #dc2626;
+}
+.btn-edit:hover{
+    background-color: #1a6fe0;
+}

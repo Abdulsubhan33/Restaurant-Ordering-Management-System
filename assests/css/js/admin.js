@@ -1,4 +1,49 @@
 let currentPassword = "admin123";
+let editingItemId= null;
+function loadMenuItems(){
+    let menulist = document.getElementById("admin-menu-list");
+    if(!menulist) return;
+    menulist.innerHTML= "";
+    let menu = getMenu();
+      for (let i = 0; i < menu.length; i++) {
+        let item = menu[i];
+        let div = document.createElement("div");
+        div.className = "admin-menu-item";
+        div.innerHTML = `
+            <img src="${item.image}" alt="${item.name}">
+            <div class="admin-menu-info">
+                <h4>${item.name}</h4>
+                <p>Rs ${item.price}</p>
+            </div>
+            <div class="admin-menu-actions">
+                <button onclick="editItem(${item.id})" class="btn-edit">Edit</button>
+                <button onclick="removeItem(${item.id})" class="btn-delete">Delete</button>
+            </div>
+        `;
+        menulist.appendChild(div);
+    }
+}
+function removeItem(id) {
+    if (confirm("Are you sure you want to delete this item?")) {
+        deleteMenuItem(id);
+        loadMenuItems();
+    }
+}
+function esitItem(id){
+    let menu = getMenu();
+    for (let i = 0; i < menu.length; i++) {
+        if (menu[i].id == id) {
+            document.getElementById("new-name").value = menu[i].name;
+            document.getElementById("new-price").value = menu[i].price;
+            document.getElementById("new-image").value = menu[i].image;
+            editingItemId =id;
+            document.getElementById("submit-btn").innerText ="Update Item";
+            document.getElementById("submit-btn").style.backgroundColor = "#d97736";
+            break;
+        }
+    }
+}
+
 
 document.getElementById("login-btn").onclick = function() {
    let pass = document.getElementById("admin-pass").value;
@@ -16,12 +61,16 @@ document.getElementById("logout-btn").onclick = function() {
 };
 
 function showSection(sectionName) {
+    document.getElementById("kitchen-section").style.display = "none";
+    document.getElementById("history-section").style.display = "none";
+    document.getElementById("menu-section").style.display = "none"; 
     if (sectionName === 'kitchen') {
         document.getElementById("kitchen-section").style.display = "block";
-        document.getElementById("history-section").style.display = "none";
-    } else {
-        document.getElementById("kitchen-section").style.display = "none";
+    } else if (sectionName === 'history') {
         document.getElementById("history-section").style.display = "block";
+    } else if (sectionName === 'menu') {
+        document.getElementById("menu-section").style.display = "block";
+        loadMenuItems();
     }
 }
 function loadOrders() {
@@ -73,3 +122,25 @@ function updateStatus(orderId, newStatus) {
     saveOrders(orders);
     loadOrders(); 
 }
+document.getElementById("add-item-form").onsubmit = function(e){
+    e.preventDefault();
+    let itemName = document.getElementById("new-name").value;
+    let itemPrice = document.getElementById("new-price").value;
+    let itemImage = document.getElementById("new-image").value;
+    if (editingItemId == null){
+        addMenuItem(itemName, itemPrice, itemImage);
+    }else{
+        updateMenuItem(editingItemId, itemName, itemPrice, itemImage);
+        editingItemId = null;
+        document.getElementById("submit-btn").innerText = "Add New Item";
+        document.getElementById("submit-btn").style.backgroundColor = "#1a3025";
+    }
+    document.getElementById("add-item-form").reset();
+    loadMenuItems();
+    let successmg = document.getElementById("add-success");
+    successmg.innerText ="Action Completed Successfully";
+    successmg.style.display ="block";
+    setTimeout(function(){
+        successmg.style.display="none";
+    }, 3000);
+};

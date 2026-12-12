@@ -9,7 +9,7 @@
 <body>
     <div id="login-screen">
         <h2>Staff Login</h2>
-        <p>Enter password: admin123</p>
+        <p>Enter password: </p>
         <input type="password" id="admin-pass" placeholder="Enter Password">
         <button id="login-btn">Login</button>
         <p id="login-error" style="color: red; display: none;">Wrong password</p>
@@ -25,6 +25,7 @@
         <nav>
             <button onclick="showSection('kitchen')">Kitchen Board</button>
             <button onclick="showSection('history')">Order History</button>
+            <button onclick="showSection('menu')">Menu Manager</button>
         </nav>
 
         <section id="kitchen-section">
@@ -36,8 +37,20 @@
             <h2>Completed Orders</h2>
             <div id="history-list"></div>
         </section>
+        <section id="menu-section" style="display: none;">
+            <h2>Add New Item</h2>
+            <form id="add-item-form" class="admin-form">
+                <input type="text" id="new-name" placeholder="Item Name (e.g. Zinger Burger)" required>
+                <input type="numebr" id="new-price" placeholder="Price (e.g. 850)" required>
+                <input type="text" id="new-image" placeholder="Image Url (e.g. paste link)" required>
+                <button type="submit">Add New Item</button>
+            </form>
+            <p id="add-success" style="color:#10b981; font-weight:bold; display:none;">Item Added Sucesfully</p>
+            <h2 style = "margin-top: 40px;">Existing Menu Items</h2>
+            <div id="admin-menu-list"></div> 
+        </section>
     </div>
     <script src="/assests/css/js/store.js"></script>
     <script src="/assests/css/js/admin.js"></script>
-</body>>
+</body>
 </html>

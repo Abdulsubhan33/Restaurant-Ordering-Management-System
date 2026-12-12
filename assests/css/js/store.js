@@ -8,14 +8,14 @@ let defaultMenu = [
 ];
 function  setupDatabase(){
     if (localStorage.getItem("bitebox_menu")==null){
-        localStorage.setItem("bitebox_menu" , JSON.stringify(defaultMenu));
+        localStorage.setItem("bitebox_menu", JSON.stringify(defaultMenu));
     }
     if (localStorage.getItem("bitebox_orders")==null){
         localStorage.setItem("bitebox_orders", JSON.stringify([]));
     }
 }
 function getMenu(){
-    let menustring = localStorage.getItem("biteboxmenu");
+    let menustring = localStorage.getItem("bitebox_menu");
     if (menustring == null){
         return defaultMenu;
     }
@@ -38,3 +38,36 @@ function clearDatabase(){
     alert("Database is cleared.")
 }
 setupDatabase();
+function addMenuItem(name, price, imageUrl){
+    let menu = getMenu();
+    let newItem = {
+        id: Date.now(),
+        name: name,
+        price: price,
+        image: imageUrl,
+    };
+    menu.push(newItem);
+    localStorage.setItem("bitebox_menu", JSON.stringify(menu)
+    );
+}
+function deleteMenuItem(id){
+    let menu = getMenu();
+    let newMneu = [];
+    for (let i = 0; i< menu.length; i++){
+        if (menu[i].id !=id){
+            newMneu.push(menu[i]);
+        }
+    }
+    localStorage.setItem("bitebox_menu", JSON.stringify(newMneu));
+}
+function updateMenuItem(id, name, price, imageUrl){
+    let menu = getMenu();
+    for(let i = 0; i < menu.length; i++){
+        if(menu[i].id ==id){
+            menu[i].name =name;
+            menu[i].price =price;
+            menu[i].image =imageUrl;
+        }
+    }
+    localStorage.setItem("bitebox_menu",JSON.stringify(menu));
+}
