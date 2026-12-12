@@ -1,12 +1,16 @@
 let menu = getMenu();
 let cart = [];
 
-function displayMenu(){
+function displayMenu(itemsToShow = menu){
     let menuDiv = document.getElementById("menu-list");
     menuDiv.innerHTML="";
 
-    for (let i = 0;i<menu.length;i++){
-        let item = menu[i];
+    if(itemsToShow.length ===0){
+        menuDiv.innerHTML=`<p style="color: #666; font-size: 18px;">No matching items found.</p>`;
+        return;
+    }
+    for (let i = 0;i<itemsToShow.length;i++){
+        let item = itemsToShow[i];
         let card = document.createElement("div");
         card.innerHTML= `
          <img src="${item.image}" alt="${item.name}">
@@ -17,7 +21,22 @@ function displayMenu(){
             </div>
             `;
             menuDiv.appendChild(card); 
+    }}
+    document.getElementById("search-input").oninput = function() {
+    let query = this.value.toLowerCase().trim();
+    let filteredMenu = [];
+
+    for (let i = 0; i < menu.length; i++) {
+        let nameMatch = menu[i].name.toLowerCase().includes(query);
+        let categoryMatch = menu[i].category && menu[i].category.toLowerCase().includes(query);
+
+        if (nameMatch || categoryMatch) {
+            filteredMenu.push(menu[i]);
+        }
     }
+
+    displayMenu(filteredMenu);
+;
 }
 
 function addToCart(id) {

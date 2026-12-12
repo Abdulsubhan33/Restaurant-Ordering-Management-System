@@ -416,3 +416,23 @@ nav button:hover{
 .btn-edit:hover{
     background-color: #1a6fe0;
 }
+.search-container {
+    max-width: 500px;
+    margin: 0 auto 30px auto;
+    padding: 0 20px;
+}
+
+#search-input {
+    width: 100%;
+    padding: 12px 20px;
+    font-size: 15px;
+    border: 1px solid #e8e3d9;
+    border-radius: 25px;
+    background-color: #ffffff;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.04);
+    outline: none;
+}
+
+#search-input:focus {
+    border-color: #d97736;
+}
