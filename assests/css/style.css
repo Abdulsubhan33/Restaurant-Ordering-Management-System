@@ -129,20 +129,6 @@ h2{
     border-bottom: 1px dashed black;
     font-size: 15px;
 }
-.remove-cart-btn{
-    background-color: #ef4444;
-    color: white;
-    border: none;
-    padding: 4px 10px;
-    border-radius: 5px;
-    font-size: 12px;
-    font-weight: bold;
-    cursor: pointer;
-}
-
-.remove-cart-btn:hover {
-    background-color: #dc2626;
-}
 #cart-modal input {
     width: 100%;
     padding: 12px 15px;
@@ -450,4 +436,46 @@ nav button:hover{
 
 #search-input:focus {
     border-color: #d97736;
+}
+.cart-item-info {
+    flex: 1;
+    padding-right: 8px;
+}
+
+.cart-item-controls {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.qty-btn {
+    color: white;
+    border: none;
+    width: 24px;
+    height: 24px;
+    border-radius: 4px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.plus-btn {
+    background-color: #10b981;
+}
+
+.plus-btn:hover {
+    background-color: #059669;
+}
+
+.minus-btn {
+    background-color: #ef4444;
+}
+
+.minus-btn:hover {
+    background-color: #dc2626;
+}
+
+.qty-count {
+    min-width: 16px;
+    text-align: center;
+    font-weight: bold;
 }

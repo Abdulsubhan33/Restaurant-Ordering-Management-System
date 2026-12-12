@@ -70,13 +70,29 @@ function updateCartUI() {
         count = count + cart[i].qty;
         
         let p = document.createElement("p");
-       p.innerHTML = `<span>${cart[i].name} x${cart[i].qty} - Rs ${cart[i].price * cart[i].qty}</span>
-            <button class="remove-cart-btn" onclick="removeFromCart(${cart[i].id})">Remove</button>`;
+       p.innerHTML = `<span class="cart-item-info">${cart[i].name} - Rs ${cart[i].price * cart[i].qty}</span>
+            <span class="cart-item-controls">
+                <button class="qty-btn minus-btn" onclick="changeQty(${cart[i].id}, -1)">-</button>
+                <span class="qty-count">${cart[i].qty}</span>
+                <button class="qty-btn plus-btn" onclick="changeQty(${cart[i].id}, 1)">+</button>            </span>`;
         cartItemsDiv.appendChild(p);
     }
 
     document.getElementById("cart-total").innerText = total;
     document.getElementById("cart-count").innerText = count;
+}
+function changeQty(id, change) {
+    for (let i = 0; i < cart.length; i++) {
+        if (cart[i].id === id) {
+            cart[i].qty += change;
+            if (cart[i].qty <= 0) {
+                removeFromCart(id);
+                return;
+            }
+            break;
+        }
+    }
+    updateCartUI();
 }
 function removeFromCart(id) {
     let newCart = [];
