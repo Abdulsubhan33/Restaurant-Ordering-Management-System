@@ -29,22 +29,6 @@ function removeItem(id) {
         loadMenuItems();
     }
 }
-function esitItem(id){
-    let menu = getMenu();
-    for (let i = 0; i < menu.length; i++) {
-        if (menu[i].id == id) {
-            document.getElementById("new-name").value = menu[i].name;
-            document.getElementById("new-price").value = menu[i].price;
-            document.getElementById("new-image").value = menu[i].image;
-            editingItemId =id;
-            document.getElementById("submit-btn").innerText ="Update Item";
-            document.getElementById("submit-btn").style.backgroundColor = "#d97736";
-            break;
-        }
-    }
-}
-
-
 document.getElementById("login-btn").onclick = function() {
    let pass = document.getElementById("admin-pass").value;
     if (pass === currentPassword) {
@@ -122,6 +106,26 @@ function updateStatus(orderId, newStatus) {
     saveOrders(orders);
     loadOrders(); 
 }
+function editItem(id){
+    let menu = getMenu();
+    for  (let i = 0; i < menu.length; i++) {
+        if (menu[i].id == id) {
+            document.getElementById("new-name").value = menu[i].name;
+            document.getElementById("new-price").value = menu[i].price;
+            document.getElementById("new-image").value = menu[i].image;
+            
+            editingItemId = id;
+            
+            let submitBtn = document.getElementById("submit-btn");
+            if(submitBtn) {
+                submitBtn.innerText = "Update Item";
+                submitBtn.style.backgroundColor = "#d97736";
+            }
+            window.scrollTo(0, 0); 
+            break;
+        }
+    }
+}
 document.getElementById("add-item-form").onsubmit = function(e){
     e.preventDefault();
     let itemName = document.getElementById("new-name").value;
@@ -132,9 +136,13 @@ document.getElementById("add-item-form").onsubmit = function(e){
     }else{
         updateMenuItem(editingItemId, itemName, itemPrice, itemImage);
         editingItemId = null;
-        document.getElementById("submit-btn").innerText = "Add New Item";
-        document.getElementById("submit-btn").style.backgroundColor = "#1a3025";
+        let submitbtn = document.getElementById("submit-btn");
+        if(submitbtn){
+            submitbtn.innerText = "Add new Item";
+            submitbtn.style.backgroundColor = "#1a3025";
+        } 
     }
+
     document.getElementById("add-item-form").reset();
     loadMenuItems();
     let successmg = document.getElementById("add-success");
