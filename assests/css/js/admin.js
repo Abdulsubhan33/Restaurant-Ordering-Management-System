@@ -59,10 +59,15 @@ function showSection(sectionName) {
 }
 function loadOrders() {
     let orders = getOrders();
-    let activeDiv = document.getElementById("orders-list");
+    let pendingDiv = document.getElementById("pending-list");
+    let cookingDiv = document.getElementById("cooking-list");
+    let readyDiv = document.getElementById("ready-list");
     let historyDiv = document.getElementById("history-list");
     
-    activeDiv.innerHTML = "";
+    pendingDiv.innerHTML = "";
+    cookingDiv.innerHTML = "";
+    readyDiv.innerHTML = "";
+    historyDiv.innerHTML = "";
     historyDiv.innerHTML = "";
 
     for (let i = 0; i < orders.length; i++) {
@@ -81,18 +86,19 @@ function loadOrders() {
 
         if (order.status === "Pending") {
             orderHtml += `<button onclick="updateStatus('${order.orderId}', 'Cooking')">Start Cooking</button>`;
+            orderHtml += `</div>`;
+            pendingDiv.innerHTML += orderHtml;
         } else if (order.status === "Cooking") {
             orderHtml += `<button onclick="updateStatus('${order.orderId}', 'Ready')">Mark Ready</button>`;
+            orderHtml += `</div>`;
+            cookingDiv.innerHTML += orderHtml;
         } else if (order.status === "Ready") {
-            orderHtml += `<button onclick="updateStatus('${order.orderId}', 'Completed')">Complete Order</button>`;
-        }
-
-        orderHtml += `</div>`;
-
-        if (order.status === "Completed") {
+            orderHtml += `<button onclick="updateStatus('${order.orderId}', 'Served')">Mark Served</button>`;
+            orderHtml += `</div>`;
+            readyDiv.innerHTML += orderHtml;
+        } else if (order.status === "Served" || order.status === "Completed") {
+            orderHtml += `</div>`;
             historyDiv.innerHTML += orderHtml;
-        } else {
-            activeDiv.innerHTML += orderHtml;
         }
     }
 }
