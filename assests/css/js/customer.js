@@ -70,19 +70,32 @@ function updateCartUI() {
         count = count + cart[i].qty;
         
         let p = document.createElement("p");
-        p.innerText = cart[i].name + " x" + cart[i].qty + " - Rs " + (cart[i].price * cart[i].qty);
+       p.innerHTML = `<span>${cart[i].name} x${cart[i].qty} - Rs ${cart[i].price * cart[i].qty}</span>
+            <button class="remove-cart-btn" onclick="removeFromCart(${cart[i].id})">Remove</button>`;
         cartItemsDiv.appendChild(p);
     }
 
     document.getElementById("cart-total").innerText = total;
     document.getElementById("cart-count").innerText = count;
 }
-
+function removeFromCart(id) {
+    let newCart = [];
+    for (let i = 0; i < cart.length; i++) {
+        if (cart[i].id !== id) {
+            newCart.push(cart[i]);
+        }
+    }
+    cart = newCart;
+    updateCartUI();
+}
 function placeOrder() {
     let name = document.getElementById("cust-name").value;
     let table = document.getElementById("cust-table").value;
-
-    if (name === "" || table === "") {
+    if (cart.length === 0) {
+        alert("Your cart is empty");
+        return;
+    }
+    else if (name === "" || table === "") {
         alert("Please enter name and table number");
         return;
     }
