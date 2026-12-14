@@ -26,6 +26,7 @@
             <button onclick="showSection('kitchen')">Kitchen Board</button>
             <button onclick="showSection('history')">Order History</button>
             <button onclick="showSection('menu')">Menu Manager</button>
+            <button onclick="showSection('sales')">Total Sales</button>
         </nav>
 
         <section id="kitchen-section">
@@ -52,6 +53,38 @@
             <p id="add-success" style="color:#10b981; font-weight:bold; display:none;">Item Added Sucesfully</p>
             <h2 style = "margin-top: 40px;">Existing Menu Items</h2>
             <div id="admin-menu-list"></div> 
+        </section>
+        <section id="sales-section" style="display: none;">
+            <h2>Total Sales Overview</h2>
+            <div class="sales-summary">
+                <div class="sales-stat-card">
+                    <h3>Total Revenue</h3>
+                    <p>Rs <span id="total-revenue">0</span></p>
+                </div>
+                <div class="sales-stat-card">
+                    <h3>Orders Served</h3>
+                    <p><span id="total-served-orders">0</span></p>
+                </div>
+                <div class="sales-stat-card">
+                    <h3>Items Sold</h3>
+                    <p><span id="total-items-sold">0</span></p>
+                </div>
+            </div>
+
+            <h2 style="margin-top: 40px;">Completed Sales Breakdown</h2>
+            <table class="sales-table">
+                <thead>
+                    <tr>
+                        <th>Order ID</th>
+                        <th>Customer</th>
+                        <th>Table</th>
+                        <th>Items</th>
+                        <th>Time</th>
+                        <th>Bill Total</th>
+                    </tr>
+                </thead>
+                <tbody id="sales-table-body"></tbody>
+            </table>
         </section>
     </div>
     <script src="/assests/css/js/store.js"></script>

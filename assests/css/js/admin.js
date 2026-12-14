@@ -48,6 +48,7 @@ function showSection(sectionName) {
     document.getElementById("kitchen-section").style.display = "none";
     document.getElementById("history-section").style.display = "none";
     document.getElementById("menu-section").style.display = "none"; 
+    document.getElementById("sales-section").style.display = "none";
     if (sectionName === 'kitchen') {
         document.getElementById("kitchen-section").style.display = "block";
     } else if (sectionName === 'history') {
@@ -55,6 +56,9 @@ function showSection(sectionName) {
     } else if (sectionName === 'menu') {
         document.getElementById("menu-section").style.display = "block";
         loadMenuItems();
+    } else if (sectionName === 'sales') {
+        document.getElementById("sales-section").style.display = "block";
+        loadSales();
     }
 }
 function loadOrders() {
@@ -217,4 +221,46 @@ function printInvoice(orderId) {
         </div>
     `;
     window.print();
+}
+function loadSales() {
+    let orders = getOrders();
+    let totalRevenue = 0;
+    let servedCount = 0;
+    let totalItems = 0;
+    let tbody = document.getElementById("sales-table-body");
+    tbody.innerHTML = "";
+ 
+    for (let i = 0; i < orders.length; i++) {
+        let order = orders[i];
+        if (order.status === "Served" || order.status === "Completed") {
+            servedCount++;
+            let orderBill = 0;
+            let itemSummary = [];
+
+            for (let j = 0; j < order.items.length; j++) {
+                orderBill += order.items[j].price * order.items[j].qty;
+                totalItems += order.items[j].qty;
+                itemSummary.push(order.items[j].qty + "x " + order.items[j].name);
+            }
+
+            totalRevenue += orderBill;
+            tbody.innerHTML += `
+                <tr>
+                    <td>${order.orderId}</td>
+                    <td>${order.customerName}</td>
+                    <td>${order.tableNumber}</td>
+                    <td>${itemSummary.join(", ")}</td>
+                    <td>${order.time}</td>
+                    <td><strong>Rs ${orderBill}</strong></td>
+                </tr>
+            `;
+        }
+    }
+
+    if (servedCount === 0) {
+        tbody.innerHTML = `<tr><td colspan="6" style="text-align:center; color:#666;">No served orders yet.</td></tr>`;
+    }
+    document.getElementById("total-revenue").innerText = totalRevenue;
+    document.getElementById("total-served-orders").innerText = servedCount;
+    document.getElementById("total-items-sold").innerText = totalItems;
 }

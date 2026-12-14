@@ -576,3 +576,54 @@ nav button:hover{
         margin: 10px 0;
     }
 }
+.sales-summary {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    justify-content: center;
+    margin-top: 20px;
+}
+
+.sales-stat-card {
+    background: #ffffff;
+    border: 1px solid #e8e3d9;
+    border-top: 5px solid #13251b;
+    border-radius: 10px;
+    padding: 25px 35px;
+    min-width: 240px;
+    text-align: center;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+}
+
+.sales-stat-card h3 {
+    color: #666;
+    font-size: 15px;
+    margin-bottom: 10px;
+}
+
+.sales-stat-card p {
+    color: #13251b;
+    font-size: 28px;
+    font-weight: bold;
+}
+
+.sales-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #ffffff;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+}
+
+.sales-table th, .sales-table td {
+    padding: 14px 16px;
+    text-align: left;
+    border-bottom: 1px solid #eee;
+    font-size: 14px;
+}
+
+.sales-table th {
+    background-color: #13251b;
+    color: #ffffff;
+}
