@@ -82,12 +82,12 @@ function loadOrders() {
         `;
 
         for (let j = 0; j < order.items.length; j++) {
-            let itemSubtotal = order.item[j].price*order.items[j].qty;
+            let itemSubtotal = order.items[j].price*order.items[j].qty;
             orderTotal += itemSubtotal;
-            orderHtml += `<p class="invoice-line">- ${order.items[j].qty}x ${order.items[j].name}</p>`;
+            orderHtml += `<p class="invoice-line">- ${order.items[j].qty}x ${order.items[j].name}<span>Rs ${itemSubtotal}</span></p>`;
         }
         orderHtml += `<p class="invoice-total"><span>Total Bill:</span><span>Rs ${orderTotal}</span></p></div>`;
-        
+
         if (order.status === "Pending") {
             orderHtml += `<button onclick="updateStatus('${order.orderId}', 'Cooking')">Start Cooking</button>`;
             orderHtml += `</div>`;
