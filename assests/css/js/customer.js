@@ -38,6 +38,16 @@ function displayMenu(itemsToShow = menu){
     displayMenu(filteredMenu);
 ;
 }
+ let toastTimeout;
+function showToast(message) {
+ 
+  let toast = document.getElementById("toast-notification");
+  if (!toast) return;
+  toast.innerText = message;
+  toast.classList.add("show");
+  clearTimeout(toastTimeout);
+  setTimeout(function() { toast.classList.remove("show"); }, 2500);
+}
 
 function addToCart(id) {
     let found = false;
