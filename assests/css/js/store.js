@@ -5,6 +5,7 @@ let defaultMenu = [
     {id : 4, name: "Crispy cheese chicken Burger", price: 1500,image: "https://images.unsplash.com/photo-1606755962773-d324e0a13086?w=500", category:"Burgers"},
     {id : 5, name: "Chicken Tikka Pizza", price: 900,  image: "https://images.unsplash.com/photo-1513104890138-7c749659a591?w=500",category:"Pizza"},
     {id : 6, name: "Blueberry Soda", price: 120, image: "https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?w=500",category:"Drinks"},
+    {id : 7, name: "Vegetable Roll", price: 250, image: "https://www.budgetbytes.com/wp-content/uploads/2011/11/Vegetable-Egg-Rolls-Front-Plated.jpg", category:"Sides"}
 ];
 function  setupDatabase(){
     if (localStorage.getItem("bitebox_menu")==null){
