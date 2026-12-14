@@ -189,3 +189,32 @@ function printInvoice(orderId) {
             </tr>
         `;
     }
+    let printArea = document.getElementById("print-invoice-area");
+    printArea.innerHTML = `
+        <div class="receipt">
+            <h2>BiteBox Restaurant</h2>
+            <p>Official Customer Invoice</p>
+            <hr>
+            <p><strong>Order ID:</strong> ${targetOrder.orderId}</p>
+            <p><strong>Customer:</strong> ${targetOrder.customerName}</p>
+            <p><strong>Table:</strong> ${targetOrder.tableNumber}</p>
+            <p><strong>Time:</strong> ${targetOrder.time}</p>
+            <hr>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Item</th>
+                        <th>Qty</th>
+                        <th>Rate</th>
+                        <th>Amount</th>
+                    </tr>
+                </thead>
+                <tbody>${itemsRows}</tbody>
+            </table>
+            <hr>
+            <h3>Grand Total: Rs ${total}</h3>
+            <p style="margin-top: 15px;">Thank you for dining with BiteBox!</p>
+        </div>
+    `;
+    window.print();
+}
