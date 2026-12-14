@@ -280,7 +280,7 @@ nav button:hover{
     background-color: #f0f0f0;
     border-color: #d97736;
 }
-#order-grid, #history-list{
+.orders-grid, #history-list {
     display: flex;
     flex-wrap: wrap;
     gap: 20px;
