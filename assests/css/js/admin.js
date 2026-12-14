@@ -110,7 +110,7 @@ function loadOrders() {
 function updateStatus(orderId, newStatus) {
     let orders = getOrders();
     for (let i = 0; i < orders.length; i++) {
-        if (orders[i].orderId === orderId) {
+        if (String(orders[i].orderId) === String(orderId)) {
             orders[i].status = newStatus;
         }
     }
@@ -168,7 +168,7 @@ function printInvoice(orderId) {
     let targetOrder = null;
 
     for (let i = 0; i < orders.length; i++) {
-        if (String(orders[i].orderId) === String(orderId)) { {
+        if (String(orders[i].orderId) === String(orderId))  {
             targetOrder = orders[i];
             break;
         }
