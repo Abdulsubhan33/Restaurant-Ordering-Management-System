@@ -502,3 +502,22 @@ nav button:hover{
     opacity: 1;
     transform: translateY(0);
 }
+.invoice-box {
+    margin-top: 12px;
+    padding-top: 10px;
+    border-top: 1px dashed #ccc;
+}
+
+.invoice-line, .invoice-total {
+    display: flex;
+    justify-content: space-between;
+}
+
+.invoice-total {
+    margin-top: 8px;
+    padding-top: 8px;
+    border-top: 1px solid #eee;
+    font-weight: bold;
+    color: #1a3025;
+    font-size: 15px;
+}

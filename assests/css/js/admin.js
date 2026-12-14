@@ -68,22 +68,26 @@ function loadOrders() {
     cookingDiv.innerHTML = "";
     readyDiv.innerHTML = "";
     historyDiv.innerHTML = "";
-    historyDiv.innerHTML = "";
 
     for (let i = 0; i < orders.length; i++) {
         let order = orders[i];
+        let orderTotal = 0;
         let orderHtml = `
             <div class="admin-card">
                 <h3>${order.orderId} - Table ${order.tableNumber}</h3>
                 <p>Name: ${order.customerName}</p>
                 <p>Status: <b>${order.status}</b></p>
                 <p>Time: ${order.time}</p>
+                <div class ="invoice-box">
         `;
 
         for (let j = 0; j < order.items.length; j++) {
-            orderHtml += `<p>- ${order.items[j].qty}x ${order.items[j].name}</p>`;
+            let itemSubtotal = order.item[j].price*order.items[j].qty;
+            orderTotal += itemSubtotal;
+            orderHtml += `<p class="invoice-line">- ${order.items[j].qty}x ${order.items[j].name}</p>`;
         }
-
+        orderHtml += `<p class="invoice-total"><span>Total Bill:</span><span>Rs ${orderTotal}</span></p></div>`;
+        
         if (order.status === "Pending") {
             orderHtml += `<button onclick="updateStatus('${order.orderId}', 'Cooking')">Start Cooking</button>`;
             orderHtml += `</div>`;
