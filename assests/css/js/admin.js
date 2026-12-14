@@ -86,7 +86,8 @@ function loadOrders() {
             orderTotal += itemSubtotal;
             orderHtml += `<p class="invoice-line">- ${order.items[j].qty}x ${order.items[j].name}<span>Rs ${itemSubtotal}</span></p>`;
         }
-        orderHtml += `<p class="invoice-total"><span>Total Bill:</span><span>Rs ${orderTotal}</span></p></div>`;
+        orderHtml += `<p class="invoice-total"><span>Total Bill:</span><span>Rs ${orderTotal}</span></p></div>
+        <button class="btn-print" onclick="printInvoice('${order.orderId}')">Print Bill</button>`;
 
         if (order.status === "Pending") {
             orderHtml += `<button onclick="updateStatus('${order.orderId}', 'Cooking')">Start Cooking</button>`;
@@ -162,3 +163,14 @@ document.getElementById("add-item-form").onsubmit = function(e){
         successmg.style.display="none";
     }, 3000);
 };
+function printInvoice(orderId) {
+    let orders = getOrders();
+    let targetOrder = null;
+
+    for (let i = 0; i < orders.length; i++) {
+        if (String(orders[i].orderId) === String(orderId)) { {
+            targetOrder = orders[i];
+            break;
+        }
+    }
+    if (!targetOrder) return;
