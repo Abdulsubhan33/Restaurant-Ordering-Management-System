@@ -627,3 +627,37 @@ nav button:hover{
     background-color: #13251b;
     color: #ffffff;
 }
+.kitchen-board{
+    display:flex;
+    gap:24px;
+    align-items:flex-start;
+    margin-top:20px;
+}
+.kitchen-col{
+    flex:1;
+    background-color:#ffff;
+    border:1px solid #e8e3d9;
+    border-radius:12px;
+    padding:20px;
+    box-sizing:0 4px 15px rgba(0, 0, 0, 0.05);
+    min-height:250px;
+}
+.kitchen-col h3{
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+    text-align:center;
+    color: #1a3025;
+    border-bottom:3px solid #d97736;
+    padding-bottom:12px;
+    margin-top:0px;
+    margin-bottom:15px;
+    font-size:25px;
+} 
+#pending-list, #cooking-list, #ready-list{
+    display:flex;
+    flex-direction: column;
+    gap:16px;
+}
+.kitchen-col, .admin-card{
+    width:100%;
+    margin:0px;
+}
