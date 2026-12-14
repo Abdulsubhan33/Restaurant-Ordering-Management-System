@@ -12,6 +12,9 @@ body {
 }
 header {
     background-color: #13251b;
+    position: sticky;
+    top: 0;
+    z-index: 50;
     color: rgb(255, 255, 255);
     padding: 20px 40px;
     display: flex;
@@ -59,6 +62,7 @@ h2{
     flex-direction: column;
     overflow: hidden;
     border: 1px solid #e8e3d9;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
 #menu-list img {
     width: 100%;
@@ -68,6 +72,7 @@ h2{
 }
 #menu-list > div:hover{
     box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+    transform: translateY(-6px);
 }
 .card-content {
     padding: 20px;
@@ -627,37 +632,67 @@ nav button:hover{
     background-color: #13251b;
     color: #ffffff;
 }
-.kitchen-board{
-    display:flex;
-    gap:24px;
-    align-items:flex-start;
-    margin-top:20px;
+#kitchen-board {
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+    margin-top: 20px;
 }
-.kitchen-col{
-    flex:1;
-    background-color:#ffff;
-    border:1px solid #e8e3d9;
-    border-radius:12px;
-    padding:20px;
-    box-sizing:0 4px 15px rgba(0, 0, 0, 0.05);
-    min-height:250px;
+
+.kitchen-col {
+    flex: 1;
+    min-width: 0;
+    background-color: #ffffff;
+    border: 1px solid #e8e3d9;
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+    min-height: 250px;
 }
-.kitchen-col h3{
+
+.kitchen-col h3 {
     font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
-    text-align:center;
+    text-align: center;
     color: #1a3025;
-    border-bottom:3px solid #d97736;
-    padding-bottom:12px;
-    margin-top:0px;
-    margin-bottom:15px;
-    font-size:25px;
-} 
-#pending-list, #cooking-list, #ready-list{
-    display:flex;
+    border-bottom: 3px solid #d97736;
+    padding-bottom: 12px;
+    margin-top: 0px;
+    margin-bottom: 15px;
+    font-size: 24px;
+}
+
+#pending-list, #cooking-list, #ready-list {
+    display: flex;
     flex-direction: column;
-    gap:16px;
+    gap: 16px;
 }
-.kitchen-col, .admin-card{
-    width:100%;
-    margin:0px;
+
+.kitchen-col .admin-card {
+    width: 100%;
+    margin: 0px;
 }
+h1, h2, #menu-list h3, #login-screen h2 {
+    font-family: 'Playfair Display', serif;
+}
+
+.hero-banner {
+    background: linear-gradient(135deg, #13251b 0%, #234232 100%);
+    color: #ffffff;
+    text-align: center;
+    padding: 50px 20px 60px 20px;
+    margin-bottom: -22px;
+}
+
+.hero-banner h2 {
+    color: #ffffff;
+    font-size: 36px;
+    margin: 0 0 10px 0;
+}
+
+.hero-banner p {
+    color: #d1d5db;
+    font-size: 15px;
+}
+.kitchen-col:nth-child(1) { border-top: 5px solid #f59e0b; }
+.kitchen-col:nth-child(2) { border-top: 5px solid #d97736; }
+.kitchen-col:nth-child(3) { border-top: 5px solid #10b981; }
