@@ -48,6 +48,7 @@ function showSection(sectionName) {
     document.getElementById("kitchen-section").style.display = "none";
     document.getElementById("history-section").style.display = "none";
     document.getElementById("menu-section").style.display = "none"; 
+    document.getElementById("sales-section").style.display = "none";
     if (sectionName === 'kitchen') {
         document.getElementById("kitchen-section").style.display = "block";
     } else if (sectionName === 'history') {
@@ -55,6 +56,9 @@ function showSection(sectionName) {
     } else if (sectionName === 'menu') {
         document.getElementById("menu-section").style.display = "block";
         loadMenuItems();
+    } else if (sectionName === 'sales') {
+        document.getElementById("sales-section").style.display = "block";
+        loadSales();
     }
 }
 function loadOrders() {
@@ -68,21 +72,26 @@ function loadOrders() {
     cookingDiv.innerHTML = "";
     readyDiv.innerHTML = "";
     historyDiv.innerHTML = "";
-    historyDiv.innerHTML = "";
 
     for (let i = 0; i < orders.length; i++) {
         let order = orders[i];
+        let orderTotal = 0;
         let orderHtml = `
             <div class="admin-card">
                 <h3>${order.orderId} - Table ${order.tableNumber}</h3>
                 <p>Name: ${order.customerName}</p>
                 <p>Status: <b>${order.status}</b></p>
                 <p>Time: ${order.time}</p>
+                <div class ="invoice-box">
         `;
 
         for (let j = 0; j < order.items.length; j++) {
-            orderHtml += `<p>- ${order.items[j].qty}x ${order.items[j].name}</p>`;
+            let itemSubtotal = order.items[j].price*order.items[j].qty;
+            orderTotal += itemSubtotal;
+            orderHtml += `<p class="invoice-line">- ${order.items[j].qty}x ${order.items[j].name}<span>Rs ${itemSubtotal}</span></p>`;
         }
+        orderHtml += `<p class="invoice-total"><span>Total Bill:</span><span>Rs ${orderTotal}</span></p></div>
+        <button class="btn-print" onclick="printInvoice('${order.orderId}')">Print Bill</button>`;
 
         if (order.status === "Pending") {
             orderHtml += `<button onclick="updateStatus('${order.orderId}', 'Cooking')">Start Cooking</button>`;
@@ -105,7 +114,7 @@ function loadOrders() {
 function updateStatus(orderId, newStatus) {
     let orders = getOrders();
     for (let i = 0; i < orders.length; i++) {
-        if (orders[i].orderId === orderId) {
+        if (String(orders[i].orderId) === String(orderId)) {
             orders[i].status = newStatus;
         }
     }
@@ -158,3 +167,100 @@ document.getElementById("add-item-form").onsubmit = function(e){
         successmg.style.display="none";
     }, 3000);
 };
+function printInvoice(orderId) {
+    let orders = getOrders();
+    let targetOrder = null;
+
+    for (let i = 0; i < orders.length; i++) {
+        if (String(orders[i].orderId) === String(orderId))  {
+            targetOrder = orders[i];
+            break;
+        }
+    }
+    if (!targetOrder) return;
+    let total = 0;
+    let itemsRows = "";
+    for (let j = 0; j < targetOrder.items.length; j++) {
+        let item = targetOrder.items[j];
+        let lineTotal = item.price * item.qty;
+        total += lineTotal;
+        itemsRows += `
+            <tr>
+                <td>${item.name}</td>
+                <td>${item.qty}</td>
+                <td>Rs ${item.price}</td>
+                <td>Rs ${lineTotal}</td>
+            </tr>
+        `;
+    }
+    let printArea = document.getElementById("print-invoice-area");
+    printArea.innerHTML = `
+        <div class="receipt">
+            <h2>BiteBox Restaurant</h2>
+            <p>Official Customer Invoice</p>
+            <hr>
+            <p><strong>Order ID:</strong> ${targetOrder.orderId}</p>
+            <p><strong>Customer:</strong> ${targetOrder.customerName}</p>
+            <p><strong>Table:</strong> ${targetOrder.tableNumber}</p>
+            <p><strong>Time:</strong> ${targetOrder.time}</p>
+            <hr>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Item</th>
+                        <th>Qty</th>
+                        <th>Rate</th>
+                        <th>Amount</th>
+                    </tr>
+                </thead>
+                <tbody>${itemsRows}</tbody>
+            </table>
+            <hr>
+            <h3>Grand Total: Rs ${total}</h3>
+            <p style="margin-top: 15px;">Thank you for dining with BiteBox!</p>
+        </div>
+    `;
+    window.print();
+}
+function loadSales() {
+    let orders = getOrders();
+    let totalRevenue = 0;
+    let servedCount = 0;
+    let totalItems = 0;
+    let tbody = document.getElementById("sales-table-body");
+    tbody.innerHTML = "";
+ 
+    for (let i = 0; i < orders.length; i++) {
+        let order = orders[i];
+        if (order.status === "Served" || order.status === "Completed") {
+            servedCount++;
+            let orderBill = 0;
+            let itemSummary = [];
+
+            for (let j = 0; j < order.items.length; j++) {
+                orderBill += order.items[j].price * order.items[j].qty;
+                totalItems += order.items[j].qty;
+                itemSummary.push(order.items[j].qty + "x " + order.items[j].name);
+            }
+
+            totalRevenue += orderBill;
+            tbody.innerHTML += `
+                <tr>
+                    <td>${order.orderId}</td>
+                    <td>${order.customerName}</td>
+                    <td>${order.tableNumber}</td>
+                    <td>${itemSummary.join(", ")}</td>
+                    <td>${order.time}</td>
+                    <td><strong>Rs ${orderBill}</strong></td>
+                </tr>
+            `;
+        }
+    }
+
+    if (servedCount === 0) {
+        tbody.innerHTML = `<tr><td colspan="6" style="text-align:center; color:#666;">No served orders yet.</td></tr>`;
+    }
+    document.getElementById("total-revenue").innerText = totalRevenue;
+    document.getElementById("total-served-orders").innerText = servedCount;
+    document.getElementById("total-items-sold").innerText = totalItems;
+}

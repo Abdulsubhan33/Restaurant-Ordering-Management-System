@@ -38,13 +38,24 @@ function displayMenu(itemsToShow = menu){
     displayMenu(filteredMenu);
 ;
 }
+ let toastTimeout;
+function showToast(message) {
+ 
+  let toast = document.getElementById("toast-notification");
+  if (!toast) return;
+  toast.innerText = message;
+  toast.classList.add("show");
+  clearTimeout(toastTimeout);
+toastTimeout = setTimeout(function() { toast.classList.remove("show"); }, 2500);
+}
 
 function addToCart(id) {
     let found = false;
-    
+    let addedItemName ="";
     for (let i = 0; i < cart.length; i++) {
         if (cart[i].id === id) {
             cart[i].qty++;
+            addedItemName = cart[i].name;
             found = true;
         }
     }
@@ -53,10 +64,14 @@ function addToCart(id) {
         for (let i = 0; i < menu.length; i++) {
             if (menu[i].id === id) {
                 cart.push({ id: menu[i].id, name: menu[i].name, price: menu[i].price, qty: 1 });
+                addedItemName = menu[i].name;
             }
         }
     }
     updateCartUI();
+    if (addedItemName !==""){
+        showToast(addedItemName + " added to cart!");
+    }
 }
 
 function updateCartUI() {
