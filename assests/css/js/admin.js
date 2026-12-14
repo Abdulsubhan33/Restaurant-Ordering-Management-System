@@ -174,3 +174,18 @@ function printInvoice(orderId) {
         }
     }
     if (!targetOrder) return;
+    let total = 0;
+    let itemsRows = "";
+    for (let j = 0; j < targetOrder.items.length; j++) {
+        let item = targetOrder.items[j];
+        let lineTotal = item.price * item.qty;
+        total += lineTotal;
+        itemsRows += `
+            <tr>
+                <td>${item.name}</td>
+                <td>${item.qty}</td>
+                <td>Rs ${item.price}</td>
+                <td>Rs ${lineTotal}</td>
+            </tr>
+        `;
+    }
