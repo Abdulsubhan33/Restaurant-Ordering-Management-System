@@ -203,3 +203,69 @@ document.getElementById("close-auth-modal").onclick = function() {
 };
 
 renderCustomerAuthHeader();
+const PENDING_TO_COOKING_MS = 2 * 1000;
+const COOKING_TO_READY_MS = 8 * 60 * 1000;
+const READY_TO_SERVED_MS = 2 * 60 * 1000;
+const MAX_ACTIVE_KITCHEN_SLOTS = 8;
+
+function processOrderQueue() {
+    let orders = getOrders();
+    if (!orders || orders.length === 0) return;
+
+    let now = Date.now();
+    let changed = false;
+
+    for (let i = 0; i < orders.length; i++) {
+        if (orders[i].status === "Ready") {
+            if (!orders[i].readyAt) orders[i].readyAt = now;
+            if (now - orders[i].readyAt >= READY_TO_SERVED_MS) {
+                orders[i].status = "Served";
+                changed = true;
+            }
+        }
+    }
+
+    for (let i = 0; i < orders.length; i++) {
+        if (orders[i].status === "Cooking") {
+            if (!orders[i].cookingStartedAt) orders[i].cookingStartedAt = now;
+            if (now - orders[i].cookingStartedAt >= COOKING_TO_READY_MS) {
+                orders[i].status = "Ready";
+                orders[i].readyAt = now;
+                changed = true;
+            }
+        }
+    }
+
+    let activeCount = 0;
+    for (let i = 0; i < orders.length; i++) {
+        if (orders[i].status === "Cooking" || orders[i].status === "Ready") {
+            activeCount++;
+        }
+    }
+
+    for (let i = 0; i < orders.length; i++) {
+        if (orders[i].status === "Pending") {
+            if (!orders[i].createdAt) orders[i].createdAt = now;
+            if (activeCount < MAX_ACTIVE_KITCHEN_SLOTS && (now - orders[i].createdAt >= PENDING_TO_COOKING_MS)) {
+                orders[i].status = "Cooking";
+                orders[i].cookingStartedAt = now;
+                activeCount++;
+                changed = true;
+            }
+        }
+    }
+
+    if (changed) {
+        saveOrders(orders);
+        if (typeof loadOrders === "function") loadOrders();
+        if (typeof loadSales === "function" && document.getElementById("sales-section")?.style.display === "block") {
+            loadSales();
+        }
+    }
+
+    if (typeof updateCustomerOrderTracker === "function") {
+        updateCustomerOrderTracker();
+    }
+}
+
+setInterval(processOrderQueue, 1000);

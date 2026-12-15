@@ -123,6 +123,12 @@ function removeFromCart(id) {
     updateCartUI();
 }
 function placeOrder() {
+    let user = typeof getCurrentCustomer === "function" ? getCurrentCustomer() : null;
+    if (typeof getCurrentCustomer === "function" && !user) {
+        document.getElementById("cart-modal").style.display = "none";
+        openAuthModal("Please login or create an account to place your order.");
+        return;
+    }
     let name = document.getElementById("cust-name").value;
     let table = document.getElementById("cust-table").value;
     if (cart.length === 0) {
@@ -147,19 +153,90 @@ function placeOrder() {
     orders.push(newOrder);
     saveOrders(orders);
 
-    alert("Order Placed Successfully!");
+    showToast("Order placed! Moving to kitchen in 2s...");
     cart = [];
     updateCartUI();
+    updateCustomerOrderTracker();
     document.getElementById("cart-modal").style.display = "none";
 }
+    let lastKnownStatuses = {};
 
-document.getElementById("cart-btn").onclick = function() {
+function updateCustomerOrderTracker() {
+    let container = document.getElementById("live-tracker-container");
+    if (!container) return;
+
+    let user = typeof getCurrentCustomer === "function" ? getCurrentCustomer() : null;
+    if (!user) {
+        container.innerHTML = "";
+        return;
+    }
+    let orders = getOrders();
+    let activeKitchenCount = orders.filter(o => o.status === "Cooking" || o.status === "Ready").length;
+    let myOrders = orders.filter(o => o.customerEmail === user.email && o.status !== "Served");
+
+    for (let i = 0; i < orders.length; i++) {
+        let o = orders[i];
+        if (o.customerEmail === user.email) {
+            if (lastKnownStatuses[o.orderId] && lastKnownStatuses[o.orderId] !== o.status) {
+                showToast(`Order ${o.orderId} is now ${o.status}!`);
+            }
+            lastKnownStatuses[o.orderId] = o.status;
+        }
+    }
+
+    if (myOrders.length === 0) {
+        container.innerHTML = "";
+        return;
+    }
+    let now = Date.now();
+    let html = `<div class="tracker-wrapper"><h3>Your Live Orders</h3><div class="tracker-grid">`;
+
+    for (let i = 0; i < myOrders.length; i++) {
+        let ord = myOrders[i];
+        let subText = "";
+
+        if (ord.status === "Pending") {
+            subText = activeKitchenCount >= 8
+                ? "Kitchen full (8/8 active) — waiting for an open slot..."
+                : "Confirmed! Starting cooking momentarily...";
+        } else if (ord.status === "Cooking") {
+            let leftSec = Math.max(0, Math.ceil((COOKING_TO_READY_MS - (now - (ord.cookingStartedAt || now))) / 1000));
+            subText = `Chef is preparing your meal (~${Math.floor(leftSec / 60)}m ${leftSec % 60}s until Ready)`;
+        } else if (ord.status === "Ready") {
+            let leftSec = Math.max(0, Math.ceil((READY_TO_SERVED_MS - (now - (ord.readyAt || now))) / 1000));
+            subText = `Ready! Being served to Table ${ord.tableNumber} (~${Math.floor(leftSec / 60)}m ${leftSec % 60}s)`;
+        }
+
+        html += `
+            <div class="tracker-card">
+                <div class="tracker-top">
+                    <strong>${ord.orderId} (Table ${ord.tableNumber})</strong>
+                    <span class="tracker-badge status-${ord.status.toLowerCase()}">${ord.status}</span>
+                </div>
+                <div class="tracker-steps">
+                    <span class="step ${["Pending","Cooking","Ready"].includes(ord.status) ? "done" : ""}">1. Pending</span>
+                    <span class="step ${["Cooking","Ready"].includes(ord.status) ? "done" : ""}">2. Cooking</span>
+                    <span class="step ${ord.status === "Ready" ? "done" : ""}">3. Ready</span>
+                </div>
+                <p class="tracker-timer">${subText}</p>
+            </div>
+        `;
+    }
+
+    html += `</div></div>`;
+    container.innerHTML = html;
+}
+
+window.addEventListener("storage", function(e) {
+    if (e.key === "bitebox_orders") updateCustomerOrderTracker();
+});
+    document.getElementById("cart-btn").onclick = function() {
     document.getElementById("cart-modal").style.display = "block";
 };
-document.getElementById("close-cart").onclick = function() {
+    document.getElementById("close-cart").onclick = function() {
     document.getElementById("cart-modal").style.display = "none";
 };
-document.getElementById("place-order-btn").onclick = placeOrder;
+    document.getElementById("place-order-btn").onclick = placeOrder;
 
 displayMenu();
 function openItemDetails(id) {

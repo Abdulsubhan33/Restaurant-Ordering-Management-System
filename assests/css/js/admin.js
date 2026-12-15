@@ -113,14 +113,23 @@ function loadOrders() {
 }
 function updateStatus(orderId, newStatus) {
     let orders = getOrders();
+    let now = Date.now();
     for (let i = 0; i < orders.length; i++) {
         if (String(orders[i].orderId) === String(orderId)) {
             orders[i].status = newStatus;
+            if (newStatus === "Cooking") orders[i].cookingStartedAt = now;
+            if (newStatus === "Ready") orders[i].readyAt = now;
         }
     }
     saveOrders(orders);
     loadOrders(); 
 }
+window.addEventListener("storage", function(e) {
+    if (e.key === "bitebox_orders") {
+        loadOrders();
+        if (document.getElementById("sales-section").style.display === "block") loadSales();
+    }
+});
 function editItem(id){
     let menu = getMenu();
     for  (let i = 0; i < menu.length; i++) {
