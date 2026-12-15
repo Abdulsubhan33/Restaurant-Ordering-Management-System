@@ -183,12 +183,23 @@ h2{
     color: #1a1a1a;
     width: auto;
     padding: 10px 20px;
+    border: none;
     border-radius: 20px;
-    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
-    font-weight: bolder;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
 }
+
 #cart-btn:hover {
-    background-color:  #f0f0f0;
+    background-color: #fff7ed;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.22);
+}
+
+#cart-btn:active {
+    transform: scale(0.97);
 }
 #login-screen {
     background-color: #ffffff;
@@ -1051,4 +1062,32 @@ h1, h2, #menu-list h3, #login-screen h2 {
 
 .reorder-btn:hover {
     background-color: #b85c22;
+}
+.admin-form select {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 15px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    background-color: #ffffff;
+    font-size: 14px;
+}
+
+#image-preview {
+    width: 100%;
+    height: 160px;
+    object-fit: cover;
+    border-radius: 8px;
+    margin-bottom: 15px;
+    border: 1px solid #e8e3d9;
+}
+
+#cancel-edit-btn {
+    background-color: #e5e7eb !important;
+    color: #374151 !important;
+    margin-top: 10px;
+}
+
+#cancel-edit-btn:hover {
+    background-color: #d1d5db !important;
 }

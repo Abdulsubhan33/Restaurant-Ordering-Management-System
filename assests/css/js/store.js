@@ -53,17 +53,17 @@ function clearDatabase(){
     alert("Database is cleared.")
 }
 setupDatabase();
-function addMenuItem(name, price, imageUrl){
+function addMenuItem(name, price, imageUrl, category = "Special") {
     let menu = getMenu();
     let newItem = {
         id: Date.now(),
         name: name,
-        price: price,
+        price: Number(price),
         image: imageUrl,
+        category: category
     };
     menu.push(newItem);
-    localStorage.setItem("bitebox_menu", JSON.stringify(menu)
-    );
+    localStorage.setItem("bitebox_menu", JSON.stringify(menu));
 }
 function deleteMenuItem(id){
     let menu = getMenu();
@@ -75,16 +75,17 @@ function deleteMenuItem(id){
     }
     localStorage.setItem("bitebox_menu", JSON.stringify(newMneu));
 }
-function updateMenuItem(id, name, price, imageUrl){
+function updateMenuItem(id, name, price, imageUrl, category = "Special") {
     let menu = getMenu();
-    for(let i = 0; i < menu.length; i++){
-        if(menu[i].id ==id){
-            menu[i].name =name;
-            menu[i].price =price;
-            menu[i].image =imageUrl;
+    for (let i = 0; i < menu.length; i++) {
+        if (menu[i].id == id) {
+            menu[i].name = name;
+            menu[i].price = Number(price);
+            menu[i].image = imageUrl;
+            menu[i].category = category;
         }
     }
-    localStorage.setItem("bitebox_menu",JSON.stringify(menu));
+    localStorage.setItem("bitebox_menu", JSON.stringify(menu));
 }
 function setupCustomerAuth() {
     if (localStorage.getItem("bitebox_customers") == null) {

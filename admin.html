@@ -10,7 +10,10 @@
     <div id="login-screen">
         <h2>Staff Login</h2>
         <p>Enter password: </p>
-        <input type="password" id="admin-pass" placeholder="Enter Password">
+        <div class="pass-wrapper">
+    <input type="password" id="admin-pass" placeholder="Enter Password">
+    <button type="button" id="toggle-pass-btn" onclick="toggleAdminPass()">Show</button>
+</div>
         <button id="login-btn">Login</button>
         <p id="login-error" style="color: red; display: none;">Wrong password</p>
         <br><br>
@@ -30,33 +33,48 @@
         </nav>
 
         <section id="kitchen-section">
-            <div id="kitchen-board">
-                <div class="kitchen-col">
-                    <h3>Pending Orders</h3>
-                    <div id="pending-list"></div>
-                </div>
-                <div class="kitchen-col">
-                    <h3>Cooking</h3>
-                    <div id="cooking-list"></div>
-                </div>
-                <div class="kitchen-col">
-                    <h3>Ready to serve</h3>
-                    <div id="ready-list"></div>
-                </div>
-            </div>
-        </section>
+    <div class="kitchen-status-bar">
+        <span id="kitchen-slot-text">Active Kitchen Load: 0 / 8 Slots</span>
+        <div class="slot-meter"><div id="slot-meter-fill"></div></div>
+    </div>
+    <div id="kitchen-board">
+        <div class="kitchen-col">
+            <h3>Pending Orders (<span id="pending-count">0</span>)</h3>
+            <div id="pending-list"></div>
+        </div>
+        <div class="kitchen-col">
+            <h3>Cooking (<span id="cooking-count">0</span>)</h3>
+            <div id="cooking-list"></div>
+        </div>
+        <div class="kitchen-col">
+            <h3>Ready to serve (<span id="ready-count">0</span>)</h3>
+            <div id="ready-list"></div>
+        </div>
+    </div>
+</section>
         <section id="history-section" style="display: none;">
             <h2>Completed Orders</h2>
+            <div class="search-container" style="margin-bottom: 25px;">
+    <input type="text" id="history-search" placeholder="Search by Order ID, customer name, or table..." oninput="filterAdminHistory()">
+</div>
             <div id="history-list"></div>
         </section>
         <section id="menu-section" style="display: none;">
             <h2>Add New Item</h2>
             <form id="add-item-form" class="admin-form">
-                <input type="text" id="new-name" placeholder="Item Name (e.g. Zinger Burger)" required>
-                <input type="number" id="new-price" placeholder="Price (e.g. 850)" required>
-                <input type="text" id="new-image" placeholder="Image Url (e.g. paste link)" required>
-                <button type="submit" id="submit-btn">Add New Item</button>
-            </form>
+    <input type="text" id="new-name" placeholder="Item Name (e.g. Zinger Burger)" required>
+    <input type="number" id="new-price" placeholder="Price (e.g. 850)" required>
+    <select id="new-category" required>
+        <option value="Burgers">Burgers</option>
+        <option value="Pizza">Pizza</option>
+        <option value="Sides">Sides</option>
+        <option value="Drinks">Drinks</option>
+    </select>
+    <input type="text" id="new-image" placeholder="Image Url (e.g. paste link)" oninput="previewMenuImage(this.value)" required>
+    <img id="image-preview" src="" alt="Preview" style="display: none;">
+    <button type="submit" id="submit-btn">Add New Item</button>
+    <button type="button" id="cancel-edit-btn" onclick="cancelEditItem()" style="display: none;">Cancel Edit</button>
+</form>
             <p id="add-success" style="color:#10b981; font-weight:bold; display:none;">Item Added Sucesfully</p>
             <h2 style = "margin-top: 40px;">Existing Menu Items</h2>
             <div id="admin-menu-list"></div> 
@@ -94,6 +112,7 @@
             </table>
         </section>
     </div>
+    <div id="admin-toast"></div>
 <div id="print-invoice-area"></div>
 <script src="./assests/css/js/store.js"></script>
 <script src="./assests/css/js/admin.js"></script>

@@ -131,24 +131,78 @@ window.addEventListener("storage", function(e) {
         if (document.getElementById("sales-section").style.display === "block") loadSales();
     }
 });
-function editItem(id){
+function previewMenuImage(url) {
+    let img = document.getElementById("image-preview");
+    if (url.trim()) {
+        img.src = url.trim();
+        img.style.display = "block";
+    } else {
+        img.style.display = "none";
+    }
+}
+
+function editItem(id) {
     let menu = getMenu();
-    for  (let i = 0; i < menu.length; i++) {
+    for (let i = 0; i < menu.length; i++) {
         if (menu[i].id == id) {
             document.getElementById("new-name").value = menu[i].name;
             document.getElementById("new-price").value = menu[i].price;
+            document.getElementById("new-category").value = menu[i].category || "Burgers";
             document.getElementById("new-image").value = menu[i].image;
-            
+            previewMenuImage(menu[i].image);
+
             editingItemId = id;
-            
+
             let submitBtn = document.getElementById("submit-btn");
-            if(submitBtn) {
+            if (submitBtn) {
                 submitBtn.innerText = "Update Item";
                 submitBtn.style.backgroundColor = "#d97736";
             }
-            window.scrollTo(0, 0); 
+            document.getElementById("cancel-edit-btn").style.display = "block";
+            window.scrollTo({ top: 0, behavior: "smooth" });
             break;
         }
+    }
+}
+
+function cancelEditItem() {
+    editingItemId = null;
+    document.getElementById("add-item-form").reset();
+    document.getElementById("image-preview").style.display = "none";
+    document.getElementById("cancel-edit-btn").style.display = "none";
+    let submitBtn = document.getElementById("submit-btn");
+    if (submitBtn) {
+        submitBtn.innerText = "Add New Item";
+        submitBtn.style.backgroundColor = "#1a3025";
+    }
+}
+
+document.getElementById("add-item-form").onsubmit = function(e) {
+    e.preventDefault();
+    let itemName = document.getElementById("new-name").value;
+    let itemPrice = document.getElementById("new-price").value;
+    let itemCategory = document.getElementById("new-category").value;
+    let itemImage = document.getElementById("new-image").value;
+
+    if (editingItemId == null) {
+        addMenuItem(itemName, itemPrice, itemImage, itemCategory);
+    } else {
+        updateMenuItem(editingItemId, itemName, itemPrice, itemImage, itemCategory);
+        cancelEditItem();
+    }
+
+    document.getElementById("add-item-form").reset();
+    document.getElementById("image-preview").style.display = "none";
+    loadMenuItems();
+    showAdminToast("Menu updated successfully!");
+};
+
+function filterAdminHistory() {
+    let query = document.getElementById("history-search").value.toLowerCase().trim();
+    let cards = document.querySelectorAll("#history-list .admin-card");
+    for (let i = 0; i < cards.length; i++) {
+        let text = cards[i].innerText.toLowerCase();
+        cards[i].style.display = text.includes(query) ? "block" : "none";
     }
 }
 document.getElementById("add-item-form").onsubmit = function(e){
