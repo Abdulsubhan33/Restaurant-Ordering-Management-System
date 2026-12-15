@@ -86,3 +86,120 @@ function updateMenuItem(id, name, price, imageUrl){
     }
     localStorage.setItem("bitebox_menu",JSON.stringify(menu));
 }
+function setupCustomerAuth() {
+    if (localStorage.getItem("bitebox_customers") == null) {
+        let demoUsers = [
+            { name: "Ali Khan", email: "ali@bitebox.com", password: "1234" }
+        ];
+        localStorage.setItem("bitebox_customers", JSON.stringify(demoUsers));
+    }
+}
+setupCustomerAuth();
+
+function registerCustomer(name, email, password) {
+    let users = JSON.parse(localStorage.getItem("bitebox_customers")) || [];
+    for (let i = 0; i < users.length; i++) {
+        if (users[i].email.toLowerCase() === email.toLowerCase()) {
+            return { ok: false, msg: "Email already registered. Please login." };
+        }
+    }
+    let newUser = { name: name.trim(), email: email.trim().toLowerCase(), password: password };
+    users.push(newUser);
+    localStorage.setItem("bitebox_customers", JSON.stringify(users));
+    localStorage.setItem("bitebox_current_user", JSON.stringify(newUser));
+    return { ok: true, user: newUser };
+}
+
+function loginCustomer(email, password) {
+    let users = JSON.parse(localStorage.getItem("bitebox_customers")) || [];
+    for (let i = 0; i < users.length; i++) {
+        if (users[i].email.toLowerCase() === email.trim().toLowerCase() && users[i].password === password) {
+            localStorage.setItem("bitebox_current_user", JSON.stringify(users[i]));
+            return { ok: true, user: users[i] };
+        }
+    }
+    return { ok: false, msg: "Invalid email or password." };
+}
+
+function getCurrentCustomer() {
+    let data = localStorage.getItem("bitebox_current_user");
+    return data ? JSON.parse(data) : null;
+}
+
+function logoutCustomer() {
+    localStorage.removeItem("bitebox_current_user");
+}
+let isRegisterMode = false;
+
+function renderCustomerAuthHeader() {
+    let area = document.getElementById("cust-auth-area");
+    if (!area) return;
+    let user = getCurrentCustomer();
+    if (user) {
+        area.innerHTML = `
+            <span class="user-greeting">Hi, ${user.name.split(" ")[0]}</span>
+            <button class="header-auth-btn" onclick="handleCustomerLogout()">Logout</button>
+        `;
+        let nameInput = document.getElementById("cust-name");
+        if (nameInput && !nameInput.value) nameInput.value = user.name;
+    } else {
+        area.innerHTML = `<button class="header-auth-btn" onclick="openAuthModal()">Customer Login</button>`;
+    }
+    if (typeof updateCustomerOrderTracker === "function") updateCustomerOrderTracker();
+}
+
+function openAuthModal(customMsg = "") {
+    let modal = document.getElementById("cust-login-modal");
+    let err = document.getElementById("auth-error");
+    modal.style.display = "flex";
+    if (customMsg) {
+        err.innerText = customMsg;
+        err.style.display = "block";
+    } else {
+        err.style.display = "none";
+    }
+}
+
+function handleCustomerLogout() {
+    logoutCustomer();
+    renderCustomerAuthHeader();
+    showToast("Logged out.");
+}
+
+document.getElementById("auth-toggle-link").onclick = function(e) {
+    e.preventDefault();
+    isRegisterMode = !isRegisterMode;
+    document.getElementById("auth-mode-title").innerText = isRegisterMode ? "Create Account" : "Customer Login";
+    document.getElementById("auth-name").style.display = isRegisterMode ? "block" : "none";
+    document.getElementById("auth-name").required = isRegisterMode;
+    document.getElementById("auth-submit-btn").innerText = isRegisterMode ? "Sign Up" : "Login";
+    document.getElementById("auth-toggle-text").innerText = isRegisterMode ? "Already have an account?" : "Don't have an account?";
+    document.getElementById("auth-toggle-link").innerText = isRegisterMode ? "Login" : "Create Account";
+    document.getElementById("auth-error").style.display = "none";
+};
+
+document.getElementById("cust-auth-form").onsubmit = function(e) {
+    e.preventDefault();
+    let name = document.getElementById("auth-name").value;
+    let email = document.getElementById("auth-email").value;
+    let pass = document.getElementById("auth-pass").value;
+    let err = document.getElementById("auth-error");
+
+    let res = isRegisterMode ? registerCustomer(name, email, pass) : loginCustomer(email, pass);
+    if (!res.ok) {
+        err.innerText = res.msg;
+        err.style.display = "block";
+        return;
+    }
+
+    document.getElementById("cust-login-modal").style.display = "none";
+    document.getElementById("cust-auth-form").reset();
+    renderCustomerAuthHeader();
+    showToast("Welcome, " + res.user.name + "!");
+};
+
+document.getElementById("close-auth-modal").onclick = function() {
+    document.getElementById("cust-login-modal").style.display = "none";
+};
+
+renderCustomerAuthHeader();
