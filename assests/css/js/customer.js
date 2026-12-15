@@ -12,12 +12,15 @@ function displayMenu(itemsToShow = menu){
     for (let i = 0;i<itemsToShow.length;i++){
         let item = itemsToShow[i];
         let card = document.createElement("div");
+        card.onclick = function(){
+            openItemDetails(item.id);
+        }
         card.innerHTML= `
          <img src="${item.image}" alt="${item.name}">
             <div class="card-content">
                 <h3>${item.name}</h3>
                 <p>Rs ${item.price}</p>
-                <button onclick="addToCart(${item.id})">Add to Cart</button>
+                <button onclick="event.stopPropagation(); addToCart(${item.id})">Add to Cart</button>
             </div>
             `;
             menuDiv.appendChild(card); 
@@ -159,3 +162,50 @@ document.getElementById("close-cart").onclick = function() {
 document.getElementById("place-order-btn").onclick = placeOrder;
 
 displayMenu();
+function openItemDetails(id) {
+    let item = null;
+    for (let i = 0; i < menu.length; i++) {
+        if (menu[i].id == id) {
+            item = menu[i];
+            break;
+        }
+    }
+    if (!item) return;
+
+    let fallback = defaultMenu.find(d => d.id == item.id) || {};
+    let desc = item.description || fallback.description || "Freshly prepared in the BiteBox kitchen using quality ingredients.";
+    let prep = item.prepTime || fallback.prepTime || "10-15 mins";
+    let cals = item.calories || fallback.calories || "450 kcal";
+    let ingredients = item.ingredients || fallback.ingredients || ["Fresh House Ingredients", "Signature Seasoning"];
+    let ingBadges = ingredients.map(ing => `<span class="ing-pill">${ing}</span>`).join("");
+
+    let modal = document.getElementById("item-detail-modal");
+    document.getElementById("item-detail-content").innerHTML = `
+        <img src="${item.image}" alt="${item.name}" class="detail-img">
+        <div class="detail-body">
+            <div class="detail-header">
+                <span class="detail-cat">${item.category || "Special"}</span>
+                <span class="detail-price">Rs ${item.price}</span>
+            </div>
+            <h2>${item.name}</h2>
+            <div class="detail-meta">
+                <span>⏱ Prep: ${prep}</span>
+                <span>🔥 ${cals}</span>
+            </div>
+            <p class="detail-desc">${desc}</p>
+            <h4>Ingredients</h4>
+            <div class="ing-list">${ingBadges}</div>
+            <button class="primary-modal-btn" onclick="addToCart(${item.id}); closeItemDetails();">Add to Cart - Rs ${item.price}</button>
+            <button class="secondary-modal-btn" onclick="closeItemDetails()">Close</button>
+        </div>
+    `;
+    modal.style.display = "flex";
+}
+
+function closeItemDetails() {
+    document.getElementById("item-detail-modal").style.display = "none";
+}
+
+document.getElementById("item-detail-modal").onclick = function(e) {
+    if (e.target.id === "item-detail-modal") closeItemDetails();
+};
