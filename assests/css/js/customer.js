@@ -122,6 +122,8 @@ function removeFromCart(id) {
     cart = newCart;
     updateCartUI();
 }
+let lastKnownStatuses = {};
+
 function placeOrder() {
     let user = typeof getCurrentCustomer === "function" ? getCurrentCustomer() : null;
     if (typeof getCurrentCustomer === "function" && !user) {
@@ -129,13 +131,13 @@ function placeOrder() {
         openAuthModal("Please login or create an account to place your order.");
         return;
     }
-    let name = document.getElementById("cust-name").value;
-    let table = document.getElementById("cust-table").value;
+
+    let name = document.getElementById("cust-name").value.trim() || (user ? user.name : "");
+    let table = document.getElementById("cust-table").value.trim();
     if (cart.length === 0) {
         alert("Your cart is empty");
         return;
-    }
-    else if (name === "" || table === "") {
+    } else if (name === "" || table === "") {
         alert("Please enter name and table number");
         return;
     }
@@ -144,12 +146,15 @@ function placeOrder() {
     let newOrder = {
         orderId: "ORD-" + Date.now(),
         customerName: name,
+        customerEmail: user.email,
         tableNumber: table,
         items: cart,
         status: "Pending",
+        createdAt: Date.now(),
         time: new Date().toLocaleTimeString()
     };
 
+    lastKnownStatuses[newOrder.orderId] = "Pending";
     orders.push(newOrder);
     saveOrders(orders);
 
@@ -159,7 +164,6 @@ function placeOrder() {
     updateCustomerOrderTracker();
     document.getElementById("cart-modal").style.display = "none";
 }
-    let lastKnownStatuses = {};
 
 function updateCustomerOrderTracker() {
     let container = document.getElementById("live-tracker-container");
@@ -170,25 +174,37 @@ function updateCustomerOrderTracker() {
         container.innerHTML = "";
         return;
     }
+
     let orders = getOrders();
+    let now = Date.now();
     let activeKitchenCount = orders.filter(o => o.status === "Cooking" || o.status === "Ready").length;
-    let myOrders = orders.filter(o => o.customerEmail === user.email && o.status !== "Served");
 
     for (let i = 0; i < orders.length; i++) {
         let o = orders[i];
         if (o.customerEmail === user.email) {
             if (lastKnownStatuses[o.orderId] && lastKnownStatuses[o.orderId] !== o.status) {
-                showToast(`Order ${o.orderId} is now ${o.status}!`);
+                if (o.status === "Cooking") {
+                    showToast(`Order ${o.orderId}: Your order is now Cooking!`);
+                } else if (o.status === "Ready") {
+                    showToast(`Order ${o.orderId}: Your order is Ready!`);
+                } else if (o.status === "Served") {
+                    showToast(`Order ${o.orderId}: Your order has been Served!`);
+                }
             }
             lastKnownStatuses[o.orderId] = o.status;
         }
     }
 
+    let myOrders = orders.filter(o =>
+        o.customerEmail === user.email &&
+        (o.status !== "Served" || (o.servedAt && (now - o.servedAt < 15000)))
+    );
+
     if (myOrders.length === 0) {
         container.innerHTML = "";
         return;
     }
-    let now = Date.now();
+
     let html = `<div class="tracker-wrapper"><h3>Your Live Orders</h3><div class="tracker-grid">`;
 
     for (let i = 0; i < myOrders.length; i++) {
@@ -197,14 +213,16 @@ function updateCustomerOrderTracker() {
 
         if (ord.status === "Pending") {
             subText = activeKitchenCount >= 8
-                ? "Kitchen full (8/8 active) — waiting for an open slot..."
-                : "Confirmed! Starting cooking momentarily...";
+                ? "Order received! Your order is in the queue and will start cooking shortly..."
+                : "Confirmed! Starting cooking in 2 seconds...";
         } else if (ord.status === "Cooking") {
             let leftSec = Math.max(0, Math.ceil((COOKING_TO_READY_MS - (now - (ord.cookingStartedAt || now))) / 1000));
-            subText = `Chef is preparing your meal (~${Math.floor(leftSec / 60)}m ${leftSec % 60}s until Ready)`;
+            subText = `Your order is cooking! (~${Math.floor(leftSec / 60)}m ${leftSec % 60}s until Ready)`;
         } else if (ord.status === "Ready") {
             let leftSec = Math.max(0, Math.ceil((READY_TO_SERVED_MS - (now - (ord.readyAt || now))) / 1000));
-            subText = `Ready! Being served to Table ${ord.tableNumber} (~${Math.floor(leftSec / 60)}m ${leftSec % 60}s)`;
+            subText = `Your order is ready! Serving to Table ${ord.tableNumber} (~${Math.floor(leftSec / 60)}m ${leftSec % 60}s)`;
+        } else if (ord.status === "Served") {
+            subText = `Your order has been served to Table ${ord.tableNumber}! Enjoy your meal!`;
         }
 
         html += `
@@ -214,9 +232,10 @@ function updateCustomerOrderTracker() {
                     <span class="tracker-badge status-${ord.status.toLowerCase()}">${ord.status}</span>
                 </div>
                 <div class="tracker-steps">
-                    <span class="step ${["Pending","Cooking","Ready"].includes(ord.status) ? "done" : ""}">1. Pending</span>
-                    <span class="step ${["Cooking","Ready"].includes(ord.status) ? "done" : ""}">2. Cooking</span>
-                    <span class="step ${ord.status === "Ready" ? "done" : ""}">3. Ready</span>
+                    <span class="step ${["Pending","Cooking","Ready","Served"].includes(ord.status) ? "done" : ""}">1. Pending</span>
+                    <span class="step ${["Cooking","Ready","Served"].includes(ord.status) ? "done" : ""}">2. Cooking</span>
+                    <span class="step ${["Ready","Served"].includes(ord.status) ? "done" : ""}">3. Ready</span>
+                    <span class="step ${ord.status === "Served" ? "done" : ""}">4. Served</span>
                 </div>
                 <p class="tracker-timer">${subText}</p>
             </div>
@@ -267,7 +286,7 @@ function openItemDetails(id) {
             <h2>${item.name}</h2>
             <div class="detail-meta">
                 <span>⏱ Prep: ${prep}</span>
-                <span>🔥 ${cals}</span>
+                <span>${cals}</span>
             </div>
             <p class="detail-desc">${desc}</p>
             <h4>Ingredients</h4>
@@ -285,4 +304,173 @@ function closeItemDetails() {
 
 document.getElementById("item-detail-modal").onclick = function(e) {
     if (e.target.id === "item-detail-modal") closeItemDetails();
+};
+let isRegisterMode = false;
+
+function renderCustomerAuthHeader() {
+    let area = document.getElementById("cust-auth-area");
+    if (!area) return;
+    let user = getCurrentCustomer();
+    if (user) {
+        area.innerHTML = `
+            <span class="user-greeting">Hi, ${user.name.split(" ")[0]}</span>
+            <button class="header-auth-btn" onclick="openCustomerHistory()">My Orders</button>
+            <button class="header-auth-btn" onclick="handleCustomerLogout()">Logout</button>`;
+        let nameInput = document.getElementById("cust-name");
+        if (nameInput && !nameInput.value) nameInput.value = user.name;
+    } else {
+        area.innerHTML = `<button class="header-auth-btn" onclick="openAuthModal()">Customer Login</button>`;
+    }
+    updateCustomerOrderTracker();
+}
+
+function openAuthModal(customMsg = "") {
+    let modal = document.getElementById("cust-login-modal");
+    let err = document.getElementById("auth-error");
+    modal.style.display = "flex";
+    if (customMsg) {
+        err.innerText = customMsg;
+        err.style.display = "block";
+    } else {
+        err.style.display = "none";
+    }
+}
+
+function handleCustomerLogout() {
+    logoutCustomer();
+    renderCustomerAuthHeader();
+    showToast("Logged out.");
+}
+
+document.getElementById("auth-toggle-link").onclick = function(e) {
+    e.preventDefault();
+    isRegisterMode = !isRegisterMode;
+    document.getElementById("auth-mode-title").innerText = isRegisterMode ? "Create Account" : "Customer Login";
+    document.getElementById("auth-name").style.display = isRegisterMode ? "block" : "none";
+    document.getElementById("auth-name").required = isRegisterMode;
+    document.getElementById("auth-submit-btn").innerText = isRegisterMode ? "Sign Up" : "Login";
+    document.getElementById("auth-toggle-text").innerText = isRegisterMode ? "Already have an account?" : "Don't have an account?";
+    document.getElementById("auth-toggle-link").innerText = isRegisterMode ? "Login" : "Create Account";
+    document.getElementById("auth-error").style.display = "none";
+};
+
+document.getElementById("cust-auth-form").onsubmit = function(e) {
+    e.preventDefault();
+    let name = document.getElementById("auth-name").value;
+    let email = document.getElementById("auth-email").value;
+    let pass = document.getElementById("auth-pass").value;
+    let err = document.getElementById("auth-error");
+
+    let res = isRegisterMode ? registerCustomer(name, email, pass) : loginCustomer(email, pass);
+    if (!res.ok) {
+        err.innerText = res.msg;
+        err.style.display = "block";
+        return;
+    }
+
+    document.getElementById("cust-login-modal").style.display = "none";
+    document.getElementById("cust-auth-form").reset();
+    renderCustomerAuthHeader();
+    showToast("Welcome, " + res.user.name + "!");
+};
+
+document.getElementById("close-auth-modal").onclick = function() {
+    document.getElementById("cust-login-modal").style.display = "none";
+};
+
+renderCustomerAuthHeader();
+function openCustomerHistory() {
+    let user = getCurrentCustomer();
+    if (!user) {
+        openAuthModal("Please login to view your order history.");
+        return;
+    }
+
+    document.getElementById("history-user-email").innerText = user.email;
+    let listDiv = document.getElementById("cust-history-list");
+    let allOrders = getOrders();
+
+    // Filter orders belonging to this customer's email (newest first)
+    let myOrders = allOrders
+        .filter(o => o.customerEmail && o.customerEmail.toLowerCase() === user.email.toLowerCase())
+        .reverse();
+
+    if (myOrders.length === 0) {
+        listDiv.innerHTML = `<p class="empty-history">You haven't placed any orders yet.</p>`;
+    } else {
+        let html = "";
+        for (let i = 0; i < myOrders.length; i++) {
+            let ord = myOrders[i];
+            let total = 0;
+            let itemsHtml = "";
+
+            for (let j = 0; j < ord.items.length; j++) {
+                let it = ord.items[j];
+                let sub = it.price * it.qty;
+                total += sub;
+                itemsHtml += `
+                    <div class="history-item-row">
+                        <span>${it.qty}x ${it.name}</span>
+                        <span>Rs ${sub}</span>
+                    </div>
+                `;
+            }
+
+            html += `
+                <div class="history-order-card">
+                    <div class="history-order-header">
+                        <div>
+                            <strong>${ord.orderId}</strong>
+                            <span class="history-meta">Table ${ord.tableNumber} • ${ord.time}</span>
+                        </div>
+                        <span class="tracker-badge status-${ord.status.toLowerCase()}">${ord.status}</span>
+                    </div>
+                    <div class="history-items-list">${itemsHtml}</div>
+                    <div class="history-order-footer">
+                        <strong>Total: Rs ${total}</strong>
+                        <button class="reorder-btn" onclick="reorderPastOrder('${ord.orderId}')">Reorder</button>
+                    </div>
+                </div>
+            `;
+        }
+        listDiv.innerHTML = html;
+    }
+
+    document.getElementById("cust-history-modal").style.display = "flex";
+}
+
+function closeCustomerHistory() {
+    document.getElementById("cust-history-modal").style.display = "none";
+}
+
+function reorderPastOrder(orderId) {
+    let orders = getOrders();
+    let target = orders.find(o => o.orderId === orderId);
+    if (!target) return;
+
+    for (let i = 0; i < target.items.length; i++) {
+        let pastItem = target.items[i];
+        let existingInCart = cart.find(c => c.id === pastItem.id);
+        if (existingInCart) {
+            existingInCart.qty += pastItem.qty;
+        } else {
+            cart.push({
+                id: pastItem.id,
+                name: pastItem.name,
+                price: pastItem.price,
+                qty: pastItem.qty
+            });
+        }
+    }
+
+    updateCartUI();
+    closeCustomerHistory();
+    document.getElementById("cart-modal").style.display = "block";
+    showToast("Items added to your cart!");
+}
+
+document.getElementById("close-history-modal").onclick = closeCustomerHistory;
+
+document.getElementById("cust-history-modal").onclick = function(e) {
+    if (e.target.id === "cust-history-modal") closeCustomerHistory();
 };

@@ -129,80 +129,6 @@ function getCurrentCustomer() {
 function logoutCustomer() {
     localStorage.removeItem("bitebox_current_user");
 }
-let isRegisterMode = false;
-
-function renderCustomerAuthHeader() {
-    let area = document.getElementById("cust-auth-area");
-    if (!area) return;
-    let user = getCurrentCustomer();
-    if (user) {
-        area.innerHTML = `
-            <span class="user-greeting">Hi, ${user.name.split(" ")[0]}</span>
-            <button class="header-auth-btn" onclick="handleCustomerLogout()">Logout</button>
-        `;
-        let nameInput = document.getElementById("cust-name");
-        if (nameInput && !nameInput.value) nameInput.value = user.name;
-    } else {
-        area.innerHTML = `<button class="header-auth-btn" onclick="openAuthModal()">Customer Login</button>`;
-    }
-    if (typeof updateCustomerOrderTracker === "function") updateCustomerOrderTracker();
-}
-
-function openAuthModal(customMsg = "") {
-    let modal = document.getElementById("cust-login-modal");
-    let err = document.getElementById("auth-error");
-    modal.style.display = "flex";
-    if (customMsg) {
-        err.innerText = customMsg;
-        err.style.display = "block";
-    } else {
-        err.style.display = "none";
-    }
-}
-
-function handleCustomerLogout() {
-    logoutCustomer();
-    renderCustomerAuthHeader();
-    showToast("Logged out.");
-}
-
-document.getElementById("auth-toggle-link").onclick = function(e) {
-    e.preventDefault();
-    isRegisterMode = !isRegisterMode;
-    document.getElementById("auth-mode-title").innerText = isRegisterMode ? "Create Account" : "Customer Login";
-    document.getElementById("auth-name").style.display = isRegisterMode ? "block" : "none";
-    document.getElementById("auth-name").required = isRegisterMode;
-    document.getElementById("auth-submit-btn").innerText = isRegisterMode ? "Sign Up" : "Login";
-    document.getElementById("auth-toggle-text").innerText = isRegisterMode ? "Already have an account?" : "Don't have an account?";
-    document.getElementById("auth-toggle-link").innerText = isRegisterMode ? "Login" : "Create Account";
-    document.getElementById("auth-error").style.display = "none";
-};
-
-document.getElementById("cust-auth-form").onsubmit = function(e) {
-    e.preventDefault();
-    let name = document.getElementById("auth-name").value;
-    let email = document.getElementById("auth-email").value;
-    let pass = document.getElementById("auth-pass").value;
-    let err = document.getElementById("auth-error");
-
-    let res = isRegisterMode ? registerCustomer(name, email, pass) : loginCustomer(email, pass);
-    if (!res.ok) {
-        err.innerText = res.msg;
-        err.style.display = "block";
-        return;
-    }
-
-    document.getElementById("cust-login-modal").style.display = "none";
-    document.getElementById("cust-auth-form").reset();
-    renderCustomerAuthHeader();
-    showToast("Welcome, " + res.user.name + "!");
-};
-
-document.getElementById("close-auth-modal").onclick = function() {
-    document.getElementById("cust-login-modal").style.display = "none";
-};
-
-renderCustomerAuthHeader();
 const PENDING_TO_COOKING_MS = 2 * 1000;
 const COOKING_TO_READY_MS = 8 * 60 * 1000;
 const READY_TO_SERVED_MS = 2 * 60 * 1000;
@@ -220,6 +146,7 @@ function processOrderQueue() {
             if (!orders[i].readyAt) orders[i].readyAt = now;
             if (now - orders[i].readyAt >= READY_TO_SERVED_MS) {
                 orders[i].status = "Served";
+                orders[i].servedAt = now;
                 changed = true;
             }
         }

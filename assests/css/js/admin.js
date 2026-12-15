@@ -119,6 +119,7 @@ function updateStatus(orderId, newStatus) {
             orders[i].status = newStatus;
             if (newStatus === "Cooking") orders[i].cookingStartedAt = now;
             if (newStatus === "Ready") orders[i].readyAt = now;
+            if (newStatus === "Served") orders[i].servedAt = now;
         }
     }
     saveOrders(orders);
