@@ -9,7 +9,6 @@
 <body>
     <header>
         <h1>BiteBox</h1>
-        <a href="admin.html">Staff Login</a>
         <span id="cust-auth-area"></span>
         <button id="cart-btn">Cart (<span id="cart-count">0</span>)</button>
     </header>
@@ -64,9 +63,9 @@
         <div class="modal-box item-detail-box" id="item-detail-content"></div>
     </div>
     <div id="cust-login-modal" class="modal-overlay" style="display: none;">
-        <div class="modal-box">
+        <div class="modal-box auth-gate">
+            <div class="auth">Bite-Box</div>
             <h2 id="auth-mode-title">Customer Login</h2>
-            <p class="modal-subtitle">Demo: <b>ali@bitebox.com</b> / <b>1234</b></p>
             <form id="cust-auth-form">
                 <input type="text" id="auth-name" placeholder="Full Name" style="display: none;">
                 <input type="email" id="auth-email" placeholder="Email Address" required>
@@ -78,7 +77,10 @@
                 <span id="auth-toggle-text">Don't have an account?</span>
                 <a href="#" id="auth-toggle-link">Create Account</a>
             </p>
-            <button type="button" id="close-auth-modal" class="secondary-modal-btn">Close</button>
+            <div class="auth-staff">
+                <span>Resturant Staff?</span>
+                <a href="admin.html" class = "staff-link-btn">Staff Login</a>
+            </div>
         </div>
     </div>
 <div id="cust-history-modal" class="modal-overlay" style="display: none;">

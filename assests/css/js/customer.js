@@ -312,6 +312,7 @@ function renderCustomerAuthHeader() {
     if (!area) return;
     let user = getCurrentCustomer();
     if (user) {
+        document.getElementById("cust-login-modal").style.display="none";
         area.innerHTML = `
             <span class="user-greeting">Hi, ${user.name.split(" ")[0]}</span>
             <button class="header-auth-btn" onclick="openCustomerHistory()">My Orders</button>
@@ -320,6 +321,7 @@ function renderCustomerAuthHeader() {
         if (nameInput && !nameInput.value) nameInput.value = user.name;
     } else {
         area.innerHTML = `<button class="header-auth-btn" onclick="openAuthModal()">Customer Login</button>`;
+        openAuthModal();
     }
     updateCustomerOrderTracker();
 }
@@ -338,10 +340,16 @@ function openAuthModal(customMsg = "") {
 
 function handleCustomerLogout() {
     logoutCustomer();
+    isRegisterMode =false;
+    document.getElementById("auth-mode-title").innerText = "Cusotmer Login";
+    document.getElementById("auth-name").style.display = "none";
+    document.getElementById("auth-name").required ="false";
+    document.getElementById("auth-submit-btn").innerText = "Login";
+    document.getElementById("auth-toggle-text").innerText = "Don't have an account?";
+    document.getElementById("auth-toggle-link").innerText = "Create Account";
     renderCustomerAuthHeader();
     showToast("Logged out.");
 }
-
 document.getElementById("auth-toggle-link").onclick = function(e) {
     e.preventDefault();
     isRegisterMode = !isRegisterMode;
@@ -353,7 +361,6 @@ document.getElementById("auth-toggle-link").onclick = function(e) {
     document.getElementById("auth-toggle-link").innerText = isRegisterMode ? "Login" : "Create Account";
     document.getElementById("auth-error").style.display = "none";
 };
-
 document.getElementById("cust-auth-form").onsubmit = function(e) {
     e.preventDefault();
     let name = document.getElementById("auth-name").value;
@@ -374,10 +381,6 @@ document.getElementById("cust-auth-form").onsubmit = function(e) {
     showToast("Welcome, " + res.user.name + "!");
 };
 
-document.getElementById("close-auth-modal").onclick = function() {
-    document.getElementById("cust-login-modal").style.display = "none";
-};
-
 renderCustomerAuthHeader();
 function openCustomerHistory() {
     let user = getCurrentCustomer();
@@ -389,8 +392,6 @@ function openCustomerHistory() {
     document.getElementById("history-user-email").innerText = user.email;
     let listDiv = document.getElementById("cust-history-list");
     let allOrders = getOrders();
-
-    // Filter orders belonging to this customer's email (newest first)
     let myOrders = allOrders
         .filter(o => o.customerEmail && o.customerEmail.toLowerCase() === user.email.toLowerCase())
         .reverse();

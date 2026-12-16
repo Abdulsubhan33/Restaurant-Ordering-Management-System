@@ -11,9 +11,9 @@
         <h2>Staff Login</h2>
         <p>Enter password: </p>
         <div class="pass-wrapper">
-    <input type="password" id="admin-pass" placeholder="Enter Password">
-    <button type="button" id="toggle-pass-btn" onclick="toggleAdminPass()">Show</button>
-</div>
+            <input type="password" id="admin-pass" placeholder="Enter Password">
+             <button type="button" id="toggle-pass-btn" onclick="toggleAdminPass()">Show</button>
+        </div>
         <button id="login-btn">Login</button>
         <p id="login-error" style="color: red; display: none;">Wrong password</p>
         <br><br>
@@ -54,9 +54,6 @@
 </section>
         <section id="history-section" style="display: none;">
             <h2>Completed Orders</h2>
-            <div class="search-container" style="margin-bottom: 25px;">
-    <input type="text" id="history-search" placeholder="Search by Order ID, customer name, or table..." oninput="filterAdminHistory()">
-</div>
             <div id="history-list"></div>
         </section>
         <section id="menu-section" style="display: none;">

@@ -293,16 +293,6 @@ document.getElementById("add-item-form").onsubmit = function(e) {
     loadMenuItems();
     showAdminToast("Menu updated successfully!");
 };
-
-function filterAdminHistory() {
-    let query = document.getElementById("history-search").value.toLowerCase().trim();
-    let cards = document.querySelectorAll("#history-list .admin-card");
-    for (let i = 0; i < cards.length; i++) {
-        let text = cards[i].innerText.toLowerCase();
-        cards[i].style.display = text.includes(query) ? "block" : "none";
-    }
-}
-
 function printInvoice(orderId) {
     let orders = getOrders();
     let targetOrder = null;
