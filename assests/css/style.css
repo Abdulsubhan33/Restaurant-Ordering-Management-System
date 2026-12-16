@@ -113,20 +113,27 @@ h2{
 }
 #cart-modal {
     position: fixed;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
     top: 50%;
     left: 50%;
     transform: translate(-50%, -50%);
     background: rgb(255, 255, 255);
-    padding: 30px;
-    border: 1px solid #ccc;
+    padding: 28px 30px;
+    border-bottom: 1px dashed #d1d5db;
     border-radius: 8px;
+    line-height: 1.4;
     box-shadow: 0px 0px 20px rgba(0,0,0,0.2);
-    width: 350px;
+    width: 410px;
+    max-width: 92%;
     z-index: 100;
 }
 #cart-modal h2 {
     margin: 0 0 20px 0;
     font-size: 24px;
+    padding-bottom: 12px;
     text-align: left;
 }
 #cart-modal p {
@@ -152,6 +159,17 @@ h2{
     outline: none;
     border-color: #ccc;
     background-color: #fff;
+}
+#cart-modal hr {
+    margin: 14px 0;
+    border: none;
+    border-top: 1px solid #e8e3d9;
+}
+
+#cart-modal h3 {
+    margin: 0 0 16px 0;
+    font-size: 20px;
+    color: #13251b;
 }
 #place-order-btn, #close-cart {
     width: 100%;
@@ -207,6 +225,8 @@ h2{
     border-radius: 10px;
     border: 1px solid  #e8e3d9;
     text-align: center;
+    box-shadow: 0 12px 30px rgba(19, 37, 27, 0.12);
+
 }
 #login-screen h2{
     font-family: 'Courier New', Courier, monospace;
